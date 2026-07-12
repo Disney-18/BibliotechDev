@@ -4,92 +4,101 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Digital | The Geek Cubans+</title>
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Favicon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📚</text></svg>">
     <style>
-        /* ===== VARIABLES Y RESET ===== */
         :root {
-            /* Colores para tema claro */
-            --primary-color: #2563eb;
-            --primary-dark: #1d4ed8;
-            --secondary-color: #7c3aed;
-            --accent-color: #06b6d4;
-            --dark-color: #0f172a;
-            --darker-color: #020617;
-            --light-color: #f8fafc;
-            --gray-100: #f1f5f9;
-            --gray-200: #e2e8f0;
-            --gray-300: #cbd5e1;
-            --gray-400: #94a3b8;
-            --gray-500: #64748b;
-            --gray-600: #475569;
-            --gray-700: #334155;
-            --gray-800: #1e293b;
-            --bg-color: #ffffff;
-            --card-bg: #ffffff;
-            --text-color: #0f172a;
+            /* === CORE COLORS - MAXIMUM CONTRAST === */
+            --bg-page: #f6f7f9;
+            --bg-card: #ffffff;
+            --bg-elevated: #ffffff;
+            --bg-header: #ffffff;
+            --bg-hero: #0f172a;
+            --bg-section-alt: #eef0f4;
+            --bg-footer: #0f172a;
+            --bg-input: #ffffff;
+            --bg-tag: #f1f5f9;
+            --bg-hover: #f8fafc;
+
+            --text-primary: #1e293b;
             --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-hero: #ffffff;
+            --text-hero-muted: #cbd5e1;
+            --text-footer: #94a3b8;
+            --text-footer-heading: #f1f5f9;
+            --text-on-primary: #ffffff;
+            --text-on-dark: #f8fafc;
+
             --border-color: #e2e8f0;
-            --header-bg: rgba(255, 255, 255, 0.95);
-            --shadow-color: rgba(0, 0, 0, 0.1);
-            
-            /* Tipografía */
-            --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-code: 'Source Code Pro', monospace;
-            
-            /* Espaciado */
-            --spacing-xs: 0.5rem;
-            --spacing-sm: 1rem;
-            --spacing-md: 1.5rem;
-            --spacing-lg: 2rem;
-            --spacing-xl: 3rem;
-            --spacing-xxl: 5rem;
-            
-            /* Bordes */
-            --border-radius-sm: 8px;
-            --border-radius-md: 12px;
-            --border-radius-lg: 16px;
-            --border-radius-xl: 24px;
-            
-            /* Sombras */
-            --shadow-sm: 0 2px 8px var(--shadow-color);
-            --shadow-md: 0 4px 16px var(--shadow-color);
-            --shadow-lg: 0 8px 32px var(--shadow-color);
-            
-            /* Transiciones */
-            --transition-fast: 0.2s ease;
-            --transition-normal: 0.3s ease;
-            --transition-slow: 0.5s ease;
+            --border-light: #f1f5f9;
+            --border-input: #d1d5db;
+            --border-input-focus: #6366f1;
+
+            --accent-primary: #4f46e5;
+            --accent-primary-hover: #4338ca;
+            --accent-secondary: #ec4899;
+            --accent-tertiary: #06b6d4;
+            --accent-warm: #f59e0b;
+            --accent-success: #10b981;
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --radius-full: 9999px;
+
+            --transition-fast: 150ms ease;
+            --transition: 250ms ease;
+            --transition-slow: 400ms ease;
         }
 
-        /* Tema oscuro */
         [data-theme="dark"] {
-            --primary-color: #3b82f6;
-            --primary-dark: #2563eb;
-            --secondary-color: #8b5cf6;
-            --accent-color: #06b6d4;
-            --dark-color: #f1f5f9;
-            --darker-color: #020617;
-            --light-color: #0f172a;
-            --gray-100: #1e293b;
-            --gray-200: #334155;
-            --gray-300: #475569;
-            --gray-400: #64748b;
-            --gray-500: #94a3b8;
-            --gray-600: #cbd5e1;
-            --gray-700: #e2e8f0;
-            --gray-800: #f1f5f9;
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --text-color: #f1f5f9;
+            --bg-page: #0f172a;
+            --bg-card: #1e293b;
+            --bg-elevated: #334155;
+            --bg-header: #1e293b;
+            --bg-hero: #020617;
+            --bg-section-alt: #1e293b;
+            --bg-footer: #020617;
+            --bg-input: #334155;
+            --bg-tag: #334155;
+            --bg-hover: #334155;
+
+            --text-primary: #f1f5f9;
             --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --text-hero: #ffffff;
+            --text-hero-muted: #94a3b8;
+            --text-footer: #94a3b8;
+            --text-footer-heading: #f1f5f9;
+            --text-on-primary: #ffffff;
+            --text-on-dark: #f8fafc;
+
             --border-color: #334155;
-            --header-bg: rgba(15, 23, 42, 0.95);
-            --shadow-color: rgba(0, 0, 0, 0.3);
+            --border-light: #1e293b;
+            --border-input: #475569;
+            --border-input-focus: #818cf8;
+
+            --accent-primary: #818cf8;
+            --accent-primary-hover: #6366f1;
+            --accent-secondary: #f472b6;
+            --accent-tertiary: #22d3ee;
+            --accent-warm: #fbbf24;
+            --accent-success: #34d399;
+
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+            --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.3);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
         }
 
         * {
@@ -100,129 +109,72 @@
 
         html {
             scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
         }
 
         body {
-            font-family: var(--font-primary);
-            color: var(--text-color);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-primary);
+            background-color: var(--bg-page);
             line-height: 1.6;
-            background-color: var(--bg-color);
-            transition: background-color var(--transition-normal), color var(--transition-normal);
-            min-height: 100vh;
+            transition: background-color var(--transition), color var(--transition);
+            overflow-x: hidden;
         }
 
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 0 var(--spacing-md);
-        }
-
-        /* ===== TIPOGRAFÍA ===== */
         h1, h2, h3, h4, h5, h6 {
+            font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
             line-height: 1.2;
-            margin-bottom: var(--spacing-md);
-            color: var(--text-color);
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
         }
 
-        h1 {
-            font-size: 3rem;
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
-        h2 {
-            font-size: 2.25rem;
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
-        h3 {
-            font-size: 1.5rem;
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s ease-out forwards;
+            opacity: 0;
         }
 
-        h4 {
-            font-size: 1.125rem;
-        }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+        .delay-5 { animation-delay: 0.5s; }
 
-        p {
-            margin-bottom: var(--spacing-md);
-            color: var(--text-secondary);
-        }
-
-        .lead {
-            font-size: 1.25rem;
-            color: var(--text-secondary);
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .text-code {
-            font-family: var(--font-code);
-            background: var(--gray-100);
-            padding: 0.125rem 0.375rem;
-            border-radius: var(--border-radius-sm);
-            color: var(--primary-color);
-        }
-
-        /* ===== BOTONES ===== */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 0.75rem 1.5rem;
-            border-radius: var(--border-radius-md);
-            font-weight: 600;
-            font-size: 0.875rem;
-            text-decoration: none;
-            transition: all var(--transition-normal);
-            border: none;
-            cursor: pointer;
-            gap: 0.5rem;
-            font-family: var(--font-primary);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            color: white;
-            box-shadow: var(--shadow-md);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: var(--primary-color);
-            border: 2px solid var(--primary-color);
-        }
-
-        .btn-secondary:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        .btn-sm {
-            padding: 0.5rem 1rem;
-            font-size: 0.75rem;
+        /* ===== UTILITIES ===== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
         }
 
         /* ===== HEADER ===== */
         .header {
-            position: sticky;
+            position: fixed;
             top: 0;
             left: 0;
             right: 0;
             z-index: 1000;
-            background: var(--header-bg);
-            backdrop-filter: blur(10px);
+            background: var(--bg-header);
             border-bottom: 1px solid var(--border-color);
-            padding: 1rem 0;
-            transition: all var(--transition-normal);
+            transition: all var(--transition);
         }
 
-        .header-content {
+        .header-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.875rem 1.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -236,475 +188,721 @@
         }
 
         .logo-image {
-            height: 45px;
+            height: 40px;
             width: auto;
-            border-radius: var(--border-radius-sm);
+            border-radius: var(--radius-sm);
             object-fit: contain;
-            transition: all var(--transition-fast);
-        }
-
-        .logo-image:hover {
-            opacity: 0.9;
-            transform: scale(1.05);
         }
 
         .logo-text {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-color);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.03em;
         }
 
         .logo-text span {
-            color: var(--primary-color);
+            color: var(--accent-primary);
         }
 
         .nav-links {
             display: flex;
-            gap: 2rem;
+            gap: 0.25rem;
             list-style: none;
+            align-items: center;
         }
 
         .nav-link {
             text-decoration: none;
             color: var(--text-secondary);
             font-weight: 500;
-            transition: color var(--transition-fast);
+            font-size: 0.875rem;
+            padding: 0.5rem 1rem;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
         }
 
         .nav-link:hover {
-            color: var(--primary-color);
+            color: var(--accent-primary);
+            background: var(--bg-hover);
         }
 
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--text-secondary);
-            cursor: pointer;
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
         }
 
         .theme-toggle {
-            background: none;
-            border: none;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-color);
             color: var(--text-secondary);
             cursor: pointer;
-            font-size: 1.25rem;
             width: 40px;
             height: 40px;
-            border-radius: 50%;
+            border-radius: var(--radius-full);
             display: flex;
             align-items: center;
             justify-content: center;
             transition: all var(--transition-fast);
+            font-size: 1rem;
         }
 
         .theme-toggle:hover {
-            background: var(--gray-100);
-            color: var(--primary-color);
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
         }
 
-        /* ===== HERO SECTION ===== */
+        .mobile-menu-btn {
+            display: none;
+            background: var(--bg-hover);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-full);
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+        }
+
+        .mobile-menu-btn:hover {
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
+        }
+
+        /* ===== HERO ===== */
         .hero {
-            padding: var(--spacing-xxl) 0;
-            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: var(--bg-hero);
+            padding: 7rem 0 5rem;
             position: relative;
             overflow: hidden;
         }
 
-        [data-theme="dark"] .hero {
-            background: linear-gradient(135deg, #020617 0%, #0f172a 100%);
-        }
-
-        .hero::before {
-            content: '';
+        .hero-pattern {
             position: absolute;
-            top: 0;
-            right: 0;
-            width: 40%;
-            height: 100%;
-            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%232563eb' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            inset: 0;
+            opacity: 0.03;
+            background-image: radial-gradient(circle at 1px 1px, white 1px, transparent 0);
+            background-size: 40px 40px;
         }
 
         .hero-content {
             position: relative;
-            z-index: 1;
-            max-width: 800px;
+            z-index: 2;
+            max-width: 700px;
         }
 
         .hero-badge {
-            display: inline-block;
-            background: rgba(255, 255, 255, 0.1);
-            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--accent-primary);
             padding: 0.5rem 1rem;
-            border-radius: var(--border-radius-xl);
+            border-radius: var(--radius-full);
             font-weight: 600;
-            font-size: 0.875rem;
-            margin-bottom: var(--spacing-md);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            animation: fadeInUp 0.5s ease-out forwards;
         }
 
         .hero-title {
-            color: white;
-            margin-bottom: var(--spacing-md);
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            color: var(--text-hero);
+            margin-bottom: 1.25rem;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            animation: fadeInUp 0.5s ease-out 0.1s forwards;
+            opacity: 0;
+        }
+
+        .hero-title .highlight {
+            color: var(--accent-primary);
         }
 
         .hero-subtitle {
-            font-size: 1.25rem;
-            color: #f1f5f9;
-            margin-bottom: var(--spacing-lg);
+            font-size: 1.15rem;
+            color: var(--text-hero-muted);
+            margin-bottom: 2.5rem;
             line-height: 1.7;
+            max-width: 560px;
+            animation: fadeInUp 0.5s ease-out 0.2s forwards;
+            opacity: 0;
         }
 
-        .stats {
+        .hero-cta {
             display: flex;
-            gap: var(--spacing-xl);
-            margin-top: var(--spacing-xl);
+            gap: 1rem;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.5s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.75rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            border: none;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            letter-spacing: -0.01em;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.45);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-hero);
+            border: 1.5px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-sm {
+            padding: 0.625rem 1.25rem;
+            font-size: 0.8rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            animation: fadeInUp 0.5s ease-out 0.4s forwards;
+            opacity: 0;
         }
 
         .stat {
             display: flex;
             flex-direction: column;
+            gap: 0.25rem;
         }
 
         .stat-number {
-            font-size: 2rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.25rem;
             font-weight: 700;
-            color: var(--accent-color);
+            color: var(--text-hero);
+            line-height: 1;
+        }
+
+        .stat-number .accent {
+            color: var(--accent-primary);
         }
 
         .stat-label {
             font-size: 0.875rem;
-            color: #cbd5e1;
+            color: var(--text-hero-muted);
+            font-weight: 500;
         }
 
-        /* ===== CATEGORÍAS ===== */
-        .categories {
-            padding: var(--spacing-xxl) 0;
+        /* ===== SECTIONS ===== */
+        .section {
+            padding: 5rem 0;
+        }
+
+        .section-alt {
+            background: var(--bg-section-alt);
         }
 
         .section-header {
             text-align: center;
-            max-width: 800px;
-            margin: 0 auto var(--spacing-xl);
+            max-width: 600px;
+            margin: 0 auto 3rem;
         }
 
-        .section-subtitle {
-            color: var(--primary-color);
+        .section-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.75rem;
             font-weight: 600;
-            font-size: 0.875rem;
             text-transform: uppercase;
-            letter-spacing: 0.1em;
-            margin-bottom: var(--spacing-sm);
+            letter-spacing: 0.12em;
+            color: var(--accent-primary);
+            margin-bottom: 0.75rem;
+            padding: 0.375rem 1rem;
+            background: var(--bg-tag);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
         }
 
+        .section-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .section-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* ===== CATEGORIES ===== */
         .categories-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: var(--spacing-lg);
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 1.25rem;
         }
 
         .category-card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius-lg);
-            padding: var(--spacing-xl);
-            transition: all var(--transition-normal);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.75rem;
             border: 1px solid var(--border-color);
             text-decoration: none;
             color: inherit;
             display: block;
+            transition: all var(--transition);
+            cursor: pointer;
         }
 
         .category-card:hover {
-            transform: translateY(-8px);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-lg);
-            border-color: var(--primary-color);
+            border-color: var(--accent-primary);
         }
 
         .category-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: var(--border-radius-md);
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: var(--spacing-md);
+            margin-bottom: 1rem;
+            font-size: 1.35rem;
             color: white;
-            font-size: 1.5rem;
+        }
+
+        .category-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .category-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1rem;
         }
 
         .category-count {
-            display: inline-block;
-            background: var(--gray-100);
-            color: var(--gray-600);
-            padding: 0.25rem 0.75rem;
-            border-radius: var(--border-radius-xl);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
             font-size: 0.75rem;
             font-weight: 600;
-            margin-top: var(--spacing-sm);
+            color: var(--accent-primary);
+            padding: 0.375rem 0.875rem;
+            background: var(--bg-tag);
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border-color);
         }
 
-        /* ===== LIBROS ===== */
-        .books-section {
-            padding: var(--spacing-xxl) 0;
-            background: var(--gray-100);
-        }
-
-        .books-filter {
-            display: flex;
-            justify-content: center;
-            gap: var(--spacing-sm);
-            margin-bottom: var(--spacing-xl);
-            flex-wrap: wrap;
-        }
-
-        .filter-btn {
-            padding: 0.5rem 1.5rem;
-            background: transparent;
-            border: 1px solid var(--gray-300);
-            border-radius: var(--border-radius-xl);
-            color: var(--gray-600);
-            font-weight: 500;
-            cursor: pointer;
-            transition: all var(--transition-fast);
-        }
-
-        .filter-btn:hover,
-        .filter-btn.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-        }
-
-        /* ===== BARRA DE BÚSQUEDA ===== */
-        .search-container {
+        /* ===== SEARCH ===== */
+        .search-wrapper {
             max-width: 600px;
-            margin: 0 auto var(--spacing-xl);
+            margin: 0 auto 2rem;
         }
 
         .search-bar {
             display: flex;
             align-items: center;
-            background: var(--card-bg);
-            border-radius: var(--border-radius-lg);
-            padding: 0.75rem 1.25rem;
-            border: 2px solid var(--border-color);
-            transition: all var(--transition-normal);
+            background: var(--bg-input);
+            border-radius: var(--radius-full);
+            padding: 0.875rem 1.25rem;
+            border: 2px solid var(--border-input);
+            transition: all var(--transition-fast);
             box-shadow: var(--shadow-sm);
         }
 
         .search-bar:focus-within {
-            border-color: var(--primary-color);
-            box-shadow: var(--shadow-md);
+            border-color: var(--border-input-focus);
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
         }
 
         .search-bar i {
-            color: var(--gray-500);
+            color: var(--text-muted);
             margin-right: 0.75rem;
-            font-size: 1.1rem;
+            font-size: 1rem;
         }
 
         #searchInput {
             flex: 1;
             border: none;
             outline: none;
-            font-size: 1rem;
-            font-family: var(--font-primary);
-            color: var(--text-color);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
             background: transparent;
         }
 
         #searchInput::placeholder {
-            color: var(--gray-400);
+            color: var(--text-muted);
         }
 
-        /* ===== CONTROLES DE VISUALIZACIÓN ===== */
-        .view-controls {
+        #clearSearch {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 0.25rem;
+            border-radius: var(--radius-full);
+            transition: all var(--transition-fast);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+        }
+
+        #clearSearch:hover {
+            color: var(--text-primary);
+            background: var(--bg-hover);
+        }
+
+        /* ===== CONTROLS ===== */
+        .controls-bar {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: var(--spacing-lg);
+            margin-bottom: 1.5rem;
             padding-bottom: 1rem;
             border-bottom: 1px solid var(--border-color);
+            flex-wrap: wrap;
+            gap: 1rem;
         }
 
-        .sort-controls {
+        .sort-wrapper {
             display: flex;
             align-items: center;
             gap: 0.75rem;
         }
 
-        .sort-controls label {
-            font-weight: 600;
+        .sort-wrapper label {
+            font-size: 0.875rem;
+            font-weight: 500;
             color: var(--text-secondary);
         }
 
         .sort-select {
-            padding: 0.5rem 1rem;
-            border: 1px solid var(--border-color);
-            border-radius: var(--border-radius-md);
-            background: var(--card-bg);
-            color: var(--text-color);
-            font-family: var(--font-primary);
+            padding: 0.5rem 2.5rem 0.5rem 1rem;
+            border: 1px solid var(--border-input);
+            border-radius: var(--radius-full);
+            background: var(--bg-input);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+            font-size: 0.875rem;
             cursor: pointer;
             transition: all var(--transition-fast);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.75rem center;
         }
 
         .sort-select:focus {
-            border-color: var(--primary-color);
+            border-color: var(--border-input-focus);
             outline: none;
-            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
         }
 
         .results-info {
             font-size: 0.875rem;
-            color: var(--text-secondary);
+            color: var(--text-muted);
             font-weight: 500;
         }
 
-        /* ===== GRID DE LIBROS ===== */
+        .results-info strong {
+            color: var(--text-primary);
+        }
+
+        /* ===== FILTERS ===== */
+        .filters-wrapper {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+            font-family: 'Inter', sans-serif;
+        }
+
+        .filter-btn:hover {
+            background: var(--bg-hover);
+            border-color: var(--border-input);
+            color: var(--text-primary);
+            transform: translateY(-1px);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+        }
+
+        /* ===== BOOKS GRID ===== */
         .books-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: var(--spacing-lg);
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.25rem;
         }
 
         .book-card {
-            background: var(--card-bg);
-            border-radius: var(--border-radius-lg);
-            padding: var(--spacing-lg);
-            transition: all var(--transition-normal);
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 1.5rem;
             border: 1px solid var(--border-color);
             display: flex;
             flex-direction: column;
             height: 100%;
+            transition: all var(--transition);
         }
 
         .book-card:hover {
-            transform: translateY(-4px);
+            transform: translateY(-3px);
             box-shadow: var(--shadow-lg);
-            border-color: var(--primary-color);
+            border-color: var(--accent-primary);
         }
 
         .book-header {
             display: flex;
             align-items: flex-start;
-            gap: var(--spacing-md);
-            margin-bottom: var(--spacing-md);
+            gap: 1rem;
+            margin-bottom: 1rem;
         }
 
         .book-cover {
-            width: 80px;
-            height: 100px;
-            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
-            border-radius: var(--border-radius-md);
+            width: 64px;
+            height: 80px;
+            border-radius: var(--radius-md);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
-            font-size: 2rem;
+            font-size: 1.5rem;
             flex-shrink: 0;
-            transition: transform var(--transition-normal);
+            transition: transform var(--transition);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
         }
 
         .book-card:hover .book-cover {
-            transform: scale(1.05) rotate(5deg);
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .book-info {
+            flex: 1;
+            min-width: 0;
         }
 
         .book-info h3 {
+            font-size: 1rem;
             margin-bottom: 0.25rem;
-            color: var(--text-color);
+            color: var(--text-primary);
+            line-height: 1.3;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
         }
 
         .book-author {
-            color: var(--gray-500);
-            font-size: 0.875rem;
-            margin-bottom: var(--spacing-sm);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
         }
 
         .book-category-badge {
-            margin-top: 0.5rem;
+            display: inline-flex;
         }
 
         .category-tag {
-            background: var(--gray-100);
-            color: var(--primary-color);
-            padding: 0.25rem 0.75rem;
-            border-radius: var(--border-radius-sm);
-            font-size: 0.75rem;
+            background: var(--bg-tag);
+            color: var(--accent-primary);
+            padding: 0.25rem 0.625rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
             font-weight: 600;
             text-transform: capitalize;
+            border: 1px solid var(--border-color);
         }
 
         .book-description {
             flex-grow: 1;
             color: var(--text-secondary);
-            font-size: 0.875rem;
-            margin-bottom: var(--spacing-md);
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
         }
 
         .book-tags {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.375rem;
             flex-wrap: wrap;
-            margin-bottom: var(--spacing-md);
+            margin-bottom: 1.25rem;
         }
 
         .tag {
-            background: var(--gray-100);
-            color: var(--gray-600);
+            background: var(--bg-tag);
+            color: var(--text-muted);
             padding: 0.25rem 0.5rem;
-            border-radius: var(--border-radius-sm);
-            font-size: 0.75rem;
+            border-radius: var(--radius-full);
+            font-size: 0.7rem;
             font-weight: 500;
+            border: 1px solid var(--border-light);
+            transition: all var(--transition-fast);
+        }
+
+        .tag:hover {
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
         }
 
         .book-actions {
             display: flex;
-            gap: var(--spacing-sm);
+            gap: 0.75rem;
             margin-top: auto;
         }
 
-        /* ===== PAGINACIÓN ===== */
+        .btn-book {
+            flex: 1;
+            padding: 0.625rem 1rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.375rem;
+            font-family: 'Inter', sans-serif;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-book-primary {
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25);
+        }
+
+        .btn-book-primary:hover {
+            background: var(--accent-primary-hover);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-book-secondary {
+            background: var(--bg-tag);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-book-secondary:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            border-color: var(--border-input);
+        }
+
+        /* ===== PAGINATION ===== */
         .pagination {
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 1rem;
-            margin: var(--spacing-xl) 0;
+            gap: 0.5rem;
+            margin: 2.5rem 0 1.5rem;
         }
 
         .pagination-btn {
-            padding: 0.75rem 1.5rem;
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            border-radius: var(--border-radius-md);
-            color: var(--text-color);
+            padding: 0.625rem 1.25rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-full);
+            color: var(--text-primary);
             font-weight: 600;
+            font-size: 0.875rem;
             cursor: pointer;
-            transition: all var(--transition-normal);
+            transition: all var(--transition-fast);
             display: flex;
             align-items: center;
             gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
         }
 
         .pagination-btn:hover:not(:disabled) {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
-            transform: translateY(-2px);
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
         }
 
         .pagination-btn:disabled {
-            opacity: 0.5;
+            opacity: 0.4;
             cursor: not-allowed;
         }
 
         .page-numbers {
             display: flex;
-            gap: 0.5rem;
+            gap: 0.25rem;
         }
 
         .page-number {
@@ -713,122 +911,176 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: var(--border-radius-md);
-            background: var(--card-bg);
-            border: 2px solid var(--border-color);
-            color: var(--text-color);
+            border-radius: var(--radius-full);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
             font-weight: 600;
+            font-size: 0.875rem;
             cursor: pointer;
             transition: all var(--transition-fast);
+            font-family: 'Inter', sans-serif;
         }
 
         .page-number:hover {
-            border-color: var(--primary-color);
-            color: var(--primary-color);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+            transform: translateY(-1px);
         }
 
         .page-number.active {
-            background: var(--primary-color);
-            color: white;
-            border-color: var(--primary-color);
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
         }
 
         .page-dots {
             display: flex;
             align-items: center;
-            color: var(--gray-500);
+            color: var(--text-muted);
             padding: 0 0.5rem;
+            font-weight: 600;
         }
 
-        /* ===== CONTADOR DE LIBROS ===== */
+        /* ===== COUNTER ===== */
         .books-counter {
             display: flex;
             justify-content: center;
-            gap: 2rem;
-            margin-top: var(--spacing-lg);
-            padding-top: var(--spacing-lg);
+            gap: 2.5rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
             border-top: 1px solid var(--border-color);
         }
 
         .counter-item {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.625rem;
             color: var(--text-secondary);
             font-weight: 500;
+            font-size: 0.875rem;
         }
 
         .counter-item i {
-            color: var(--primary-color);
+            color: var(--accent-primary);
+            font-size: 1rem;
         }
 
         .counter-item span {
             font-weight: 700;
-            color: var(--text-color);
+            color: var(--text-primary);
+            font-family: 'Space Grotesk', sans-serif;
         }
 
-        /* ===== ESTILOS PARA BÚSQUEDA ===== */
+        /* ===== HIGHLIGHT ===== */
         .highlight {
-            background: linear-gradient(120deg, rgba(255, 255, 0, 0.3), rgba(255, 255, 0, 0.1));
+            background: rgba(99, 102, 241, 0.15);
             padding: 0 2px;
             border-radius: 2px;
             font-weight: 600;
+            color: var(--accent-primary);
         }
 
         /* ===== FEATURES ===== */
-        .features {
-            padding: var(--spacing-xxl) 0;
-        }
-
         .features-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: var(--spacing-lg);
+            gap: 1.25rem;
         }
 
-        .feature {
+        .feature-card {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.5rem;
+            border: 1px solid var(--border-color);
             text-align: center;
-            padding: var(--spacing-lg);
+            transition: all var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--accent-primary);
         }
 
         .feature-icon {
-            width: 64px;
-            height: 64px;
-            background: linear-gradient(135deg, var(--accent-color), var(--primary-color));
-            border-radius: 50%;
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-lg);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto var(--spacing-md);
+            margin: 0 auto 1.25rem;
             color: white;
-            font-size: 1.5rem;
+            font-size: 1.35rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .feature-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .feature-card p {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin: 0;
         }
 
         /* ===== FOOTER ===== */
         .footer {
-            background: var(--darker-color);
-            color: white;
-            padding: var(--spacing-xxl) 0 var(--spacing-xl);
-        }
-
-        [data-theme="dark"] .footer {
-            background: #020617;
+            background: var(--bg-footer);
+            color: var(--text-footer);
+            padding: 4rem 0 1.5rem;
         }
 
         .footer-content {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: var(--spacing-xl);
-            margin-bottom: var(--spacing-xl);
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
         }
 
-        .footer-about p {
-            color: #cbd5e1;
+        .footer-brand {
+            max-width: 320px;
+        }
+
+        .footer-logo {
+            height: 36px;
+            width: auto;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+            opacity: 0.85;
+        }
+
+        .footer-brand .logo-text {
+            font-size: 1.2rem;
+            color: var(--text-footer-heading) !important;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .footer-brand .logo-text span {
+            color: var(--accent-primary);
+        }
+
+        .footer-brand p {
+            color: var(--text-footer);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
         }
 
         .footer h4 {
-            color: white;
-            margin-bottom: var(--spacing-md);
+            color: var(--text-footer-heading);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 1.25rem;
         }
 
         .footer-links {
@@ -836,71 +1088,81 @@
         }
 
         .footer-links li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-links a,
+        .footer-links span {
+            color: var(--text-footer);
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: all var(--transition-fast);
             display: flex;
             align-items: center;
             gap: 0.5rem;
         }
 
-        .footer-links a,
-        .footer-links span {
-            color: #cbd5e1;
-            text-decoration: none;
-            transition: color var(--transition-fast);
-        }
-
         .footer-links a:hover {
-            color: white;
+            color: var(--text-footer-heading);
+            transform: translateX(3px);
         }
 
         .social-links {
             display: flex;
-            gap: var(--spacing-sm);
-            margin-top: var(--spacing-md);
+            gap: 0.625rem;
         }
 
         .social-link {
-            width: 40px;
-            height: 40px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: var(--radius-full);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: var(--text-footer);
             text-decoration: none;
             transition: all var(--transition-fast);
+            font-size: 0.9rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .social-link:hover {
-            background: var(--primary-color);
+            background: var(--accent-primary);
+            color: var(--text-on-primary);
+            border-color: var(--accent-primary);
             transform: translateY(-2px);
         }
 
         .footer-bottom {
             text-align: center;
-            padding-top: var(--spacing-xl);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            color: #94a3b8;
-            font-size: 0.875rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-footer);
+            font-size: 0.8rem;
         }
 
-        /* Contraste mejorado para el logo en footer */
-        .footer .logo-text {
-            color: #ffffff !important;
+        /* ===== NO RESULTS ===== */
+        .no-results {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: var(--text-secondary);
         }
 
-        .footer .logo-text span {
-            color: #06b6d4 !important;
-            font-weight: 700;
+        .no-results i {
+            font-size: 3rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            opacity: 0.5;
         }
 
-        /* Logo en footer */
-        .footer-logo {
-            height: 40px;
-            width: auto;
-            margin-bottom: var(--spacing-sm);
-            filter: brightness(0) invert(1);
+        .no-results h3 {
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .no-results p {
+            margin-bottom: 1.5rem;
         }
 
         /* ===== RESPONSIVE ===== */
@@ -911,168 +1173,209 @@
         }
 
         @media (max-width: 768px) {
-            .header {
-                padding: 0.75rem 0;
-            }
-            
             .nav-links {
                 display: none;
-            }
-            
-            .mobile-menu-btn,
-            .theme-toggle {
-                display: block;
-            }
-            
-            .hero-title {
-                font-size: 2.5rem;
-            }
-            
-            .stats {
+                position: absolute;
+                top: calc(100% + 0.5rem);
+                left: 1rem;
+                right: 1rem;
+                background: var(--bg-header);
+                border-radius: var(--radius-lg);
+                padding: 1rem;
                 flex-direction: column;
-                gap: var(--spacing-md);
+                gap: 0.25rem;
+                box-shadow: var(--shadow-xl);
+                border: 1px solid var(--border-color);
+                z-index: 1000;
             }
-            
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-link {
+                padding: 0.75rem 1rem;
+                width: 100%;
+                text-align: center;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+
             .books-grid {
                 grid-template-columns: 1fr;
             }
-            
+
             .footer-content {
                 grid-template-columns: 1fr;
+                gap: 2rem;
             }
-            
-            .view-controls {
+
+            .controls-bar {
                 flex-direction: column;
-                gap: 1rem;
                 align-items: stretch;
             }
-            
-            .sort-controls {
+
+            .sort-wrapper {
                 justify-content: space-between;
             }
-            
+
             .pagination {
                 flex-wrap: wrap;
             }
-            
+
             .books-counter {
                 flex-direction: column;
                 gap: 1rem;
                 align-items: center;
             }
 
-            .logo-image {
-                height: 40px;
-            }
-            
-            .logo-text {
-                font-size: 1.2rem;
+            .categories-grid {
+                grid-template-columns: 1fr;
             }
         }
 
         @media (max-width: 480px) {
-            .hero {
-                padding: var(--spacing-xl) 0;
+            .hero-title {
+                font-size: 2rem;
             }
-            
-            .categories,
-            .books-section,
-            .features {
-                padding: var(--spacing-xl) 0;
+
+            .hero-cta {
+                flex-direction: column;
             }
-            
+
+            .btn {
+                width: 100%;
+            }
+
             .book-header {
                 flex-direction: column;
                 text-align: center;
             }
-            
+
             .book-cover {
                 align-self: center;
             }
-            
-            .search-bar {
-                padding: 0.5rem 1rem;
+
+            .book-actions {
+                flex-direction: column;
             }
-            
-            .pagination-btn {
-                padding: 0.5rem 1rem;
-                font-size: 0.875rem;
+
+            .filters-wrapper {
+                justify-content: flex-start;
+                overflow-x: auto;
+                flex-wrap: nowrap;
+                padding-bottom: 0.5rem;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
             }
-            
-            .page-number {
-                width: 35px;
-            height: 35px;
-                font-size: 0.875rem;
+
+            .filters-wrapper::-webkit-scrollbar {
+                display: none;
             }
-            
-            .logo-image {
-                height: 35px;
+
+            .filter-btn {
+                white-space: nowrap;
             }
-            
-            .logo-text {
-                font-size: 1.1rem;
+
+            .page-numbers {
+                display: none;
             }
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-page);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: var(--radius-full);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--text-muted);
         }
     </style>
 </head>
 <body>
     <!-- HEADER -->
     <header class="header" id="header">
-        <div class="container">
-            <div class="header-content">
-                <a href="#" class="logo">
-                    <img src="https://8upload.com/image/71576116fe23c5b9/19_sin_t__tulo_20251216072225.png" 
-                         alt="The Geek Cubans+ Logo" 
-                         class="logo-image">
-                    <div class="logo-text">Biblioteca<span>Dev</span></div>
-                </a>
-                
-                <ul class="nav-links">
-                    <li><a href="#home" class="nav-link">Inicio</a></li>
-                    <li><a href="#categorias" class="nav-link">Categorías</a></li>
-                    <li><a href="#libros" class="nav-link">Libros</a></li>
-                    <li><a href="#features" class="nav-link">Características</a></li>
-                </ul>
-                
-                <div style="display: flex; align-items: center; gap: 1rem;">
-                    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
-                        <i class="fas fa-moon"></i>
-                    </button>
-                    <button class="mobile-menu-btn">
-                        <i class="fas fa-bars"></i>
-                    </button>
-                </div>
+        <div class="header-inner">
+            <a href="#" class="logo">
+                <img src="https://8upload.com/image/71576116fe23c5b9/19_sin_t__tulo_20251216072225.png" 
+                     alt="The Geek Cubans+ Logo" 
+                     class="logo-image">
+                <div class="logo-text">Biblioteca<span>Dev</span></div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home" class="nav-link">Inicio</a></li>
+                <li><a href="#categorias" class="nav-link">Categorías</a></li>
+                <li><a href="#libros" class="nav-link">Libros</a></li>
+                <li><a href="#features" class="nav-link">Características</a></li>
+            </ul>
+
+            <div class="header-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menú">
+                    <i class="fas fa-bars"></i>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
+    <!-- HERO -->
     <section class="hero" id="home">
+        <div class="hero-pattern"></div>
         <div class="container">
             <div class="hero-content">
-                <span class="hero-badge">Recurso Gratuito</span>
-                <h1 class="hero-title">Biblioteca Digital de Programación</h1>
+                <span class="hero-badge">
+                    <i class="fas fa-sparkles"></i>
+                    Recurso Gratuito
+                </span>
+                <h1 class="hero-title">
+                    Biblioteca Digital de <span class="highlight">Programación</span>
+                </h1>
                 <p class="hero-subtitle">
                     Colección cuidadosamente seleccionada de libros de programación gratuitos.
                     Aprende desarrollo web, Python, Java, bases de datos y más, sin costo alguno.
                 </p>
-                
-                <a href="#libros" class="btn btn-primary btn-lg">
-                    <i class="fas fa-book-open"></i>
-                    Explorar Libros
-                </a>
-                
-                <div class="stats">
+
+                <div class="hero-cta">
+                    <a href="#libros" class="btn btn-primary">
+                        <i class="fas fa-book-open"></i>
+                        Explorar Libros
+                    </a>
+                    <a href="#categorias" class="btn btn-secondary">
+                        <i class="fas fa-layer-group"></i>
+                        Ver Categorías
+                    </a>
+                </div>
+
+                <div class="hero-stats">
                     <div class="stat">
-                        <div class="stat-number" id="totalBooksCount">37</div>
+                        <div class="stat-number"><span class="accent" id="totalBooksCount">37</span></div>
                         <div class="stat-label">Libros Disponibles</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">16</div>
+                        <div class="stat-number"><span class="accent">16</span></div>
                         <div class="stat-label">Categorías</div>
                     </div>
                     <div class="stat">
-                        <div class="stat-number">100%</div>
+                        <div class="stat-number"><span class="accent">100</span>%</div>
                         <div class="stat-label">Gratis</div>
                     </div>
                 </div>
@@ -1081,205 +1384,51 @@
     </section>
 
     <!-- CATEGORÍAS -->
-    <section class="categories" id="categorias">
+    <section class="section" id="categorias">
         <div class="container">
             <div class="section-header">
-                <span class="section-subtitle">Explora por Temas</span>
+                <span class="section-eyebrow">
+                    <i class="fas fa-compass"></i>
+                    Explora por Temas
+                </span>
                 <h2 class="section-title">Categorías de Libros</h2>
-                <p class="section-description lead">
+                <p class="section-description">
                     Organiza tu aprendizaje seleccionando entre nuestras categorías especializadas
                 </p>
             </div>
-            
-            <div class="categories-grid">
-                <!-- Categoría 1: Generales -->
-                <a href="#generales" class="category-card" data-category="generales">
-                    <div class="category-icon">
-                        <i class="fas fa-book"></i>
-                    </div>
-                    <h3>Generales</h3>
-                    <p>Libros introductorios y fundamentos de programación para comenzar tu viaje en el desarrollo de software.</p>
-                    <span class="category-count">2 libros</span>
-                </a>
-                
-                <!-- Categoría 2: JavaScript -->
-                <a href="#javascript" class="category-card" data-category="javascript">
-                    <div class="category-icon">
-                        <i class="fab fa-js"></i>
-                    </div>
-                    <h3>JavaScript</h3>
-                    <p>Todo sobre el lenguaje de la web: ES6+, Node.js, React, Vue, Angular y desarrollo frontend/backend.</p>
-                    <span class="category-count">4 libros</span>
-                </a>
-                
-                <!-- Categoría 3: TypeScript -->
-                <a href="#typescript" class="category-card" data-category="typescript">
-                    <div class="category-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3>TypeScript</h3>
-                    <p>JavaScript con tipado estático, ideal para proyectos grandes y mantenibles.</p>
-                    <span class="category-count">7 libros</span>
-                </a>
-                
-                <!-- Categoría 4: Python -->
-                <a href="#python" class="category-card" data-category="python">
-                    <div class="category-icon">
-                        <i class="fab fa-python"></i>
-                    </div>
-                    <h3>Python</h3>
-                    <p>Desde fundamentos hasta desarrollo web con Django y Flask, análisis de datos y machine learning.</p>
-                    <span class="category-count">4 libros</span>
-                </a>
-                
-                <!-- Categoría 5: Ruby -->
-                <a href="#ruby" class="category-card" data-category="ruby">
-                    <div class="category-icon">
-                        <i class="fas fa-gem"></i>
-                    </div>
-                    <h3>Ruby</h3>
-                    <p>Lenguaje de programación dinámico y de código abierto centrado en la simplicidad y productividad.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 6: Rust -->
-                <a href="#rust" class="category-card" data-category="rust">
-                    <div class="category-icon">
-                        <i class="fas fa-gear"></i>
-                    </div>
-                    <h3>Rust</h3>
-                    <p>Lenguaje de programación de sistemas con foco en seguridad, velocidad y concurrencia.</p>
-                    <span class="category-count">5 libros</span>
-                </a>
-                
-                <!-- Categoría 7: PHP -->
-                <a href="#php" class="category-card" data-category="php">
-                    <div class="category-icon">
-                        <i class="fab fa-php"></i>
-                    </div>
-                    <h3>PHP</h3>
-                    <p>Lenguaje de programación para desarrollo web del lado del servidor.</p>
-                    <span class="category-count">2 libros</span>
-                </a>
-                
-                <!-- Categoría 8: Haskell -->
-                <a href="#haskell" class="category-card" data-category="haskell">
-                    <div class="category-icon">
-                        <i class="fas fa-lambda"></i>
-                    </div>
-                    <h3>Haskell</h3>
-                    <p>Lenguaje de programación funcional puro con sistema de tipos fuerte y estático.</p>
-                    <span class="category-count">2 libros</span>
-                </a>
-                
-                <!-- Categoría 9: Golang -->
-                <a href="#golang" class="category-card" data-category="golang">
-                    <div class="category-icon">
-                        <i class="fab fa-golang"></i>
-                    </div>
-                    <h3>Golang</h3>
-                    <p>Lenguaje compilado y concurrente desarrollado por Google, simple y eficiente.</p>
-                    <span class="category-count">2 libros</span>
-                </a>
-                
-                <!-- Categoría 10: Kotlin -->
-                <a href="#kotlin" class="category-card" data-category="kotlin">
-                    <div class="category-icon">
-                        <i class="fab fa-android"></i>
-                    </div>
-                    <h3>Kotlin</h3>
-                    <p>Lenguaje de programación moderno que se ejecuta en la JVM, ideal para Android.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 11: Java -->
-                <a href="#java" class="category-card" data-category="java">
-                    <div class="category-icon">
-                        <i class="fab fa-java"></i>
-                    </div>
-                    <h3>Java</h3>
-                    <p>Lenguaje de programación orientado a objetos, robusto y multiplataforma.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 12: R -->
-                <a href="#r" class="category-card" data-category="r">
-                    <div class="category-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <h3>R</h3>
-                    <p>Lenguaje y entorno para computación estadística y gráficos.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 13: React -->
-                <a href="#react" class="category-card" data-category="react">
-                    <div class="category-icon">
-                        <i class="fab fa-react"></i>
-                    </div>
-                    <h3>React</h3>
-                    <p>Biblioteca de JavaScript para construir interfaces de usuario interactivas.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 14: Qwik -->
-                <a href="#qwik" class="category-card" data-category="qwik">
-                    <div class="category-icon">
-                        <i class="fas fa-bolt"></i>
-                    </div>
-                    <h3>Qwik</h3>
-                    <p>Framework web con resumibilidad instantánea para aplicaciones ultra-rápidas.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 15: Herramientas -->
-                <a href="#herramientas" class="category-card" data-category="herramientas">
-                    <div class="category-icon">
-                        <i class="fas fa-tools"></i>
-                    </div>
-                    <h3>Herramientas</h3>
-                    <p>Recursos para aprender herramientas esenciales como Git para el desarrollo de software.</p>
-                    <span class="category-count">1 libro</span>
-                </a>
-                
-                <!-- Categoría 16: Bases de Datos -->
-                <a href="#basesdatos" class="category-card" data-category="basesdatos">
-                    <div class="category-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3>Bases de Datos</h3>
-                    <p>SQL y administración de bases de datos para almacenamiento y gestión de información.</p>
-                    <span class="category-count">2 libros</span>
-                </a>
-            </div>
+
+            <div class="categories-grid" id="categoriesGrid"></div>
         </div>
     </section>
 
-    <!-- LIBROS CON PAGINACIÓN -->
-    <section class="books-section" id="libros">
+    <!-- LIBROS -->
+    <section class="section section-alt" id="libros">
         <div class="container">
             <div class="section-header">
-                <span class="section-subtitle">Colección Organizada</span>
+                <span class="section-eyebrow">
+                    <i class="fas fa-books"></i>
+                    Colección Organizada
+                </span>
                 <h2 class="section-title">Libros de Programación</h2>
-                <p class="section-description lead">
-                    Explora por páginas o busca directamente. Mostrando <span id="currentRange">1-12</span> de 37 libros.
+                <p class="section-description">
+                    Explora por páginas o busca directamente. Mostrando <span id="currentRange">1-12</span> de <span id="rangeTotal">37</span> libros.
                 </p>
             </div>
-            
-            <!-- BARRA DE BÚSQUEDA -->
-            <div class="search-container">
+
+            <!-- BÚSQUEDA -->
+            <div class="search-wrapper">
                 <div class="search-bar">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="searchInput" placeholder="Buscar libro, autor, categoría o etiqueta...">
-                    <button id="clearSearch" class="btn btn-sm btn-secondary" style="display: none;">
-                        <i class="fas fa-times"></i> Limpiar
+                    <input type="text" id="searchInput" placeholder="Buscar libro, autor, categoría o etiqueta..." autocomplete="off">
+                    <button id="clearSearch" aria-label="Limpiar búsqueda">
+                        <i class="fas fa-times"></i>
                     </button>
                 </div>
             </div>
-            
-            <!-- CONTROLES DE VISUALIZACIÓN -->
-            <div class="view-controls">
-                <div class="sort-controls">
+
+            <!-- CONTROLES -->
+            <div class="controls-bar">
+                <div class="sort-wrapper">
                     <label for="sortSelect">Ordenar por:</label>
                     <select id="sortSelect" class="sort-select">
                         <option value="title">Título (A-Z)</option>
@@ -1288,52 +1437,38 @@
                     </select>
                 </div>
                 <div class="results-info" id="resultsInfo">
-                    37 libros encontrados
+                    <strong>37</strong> libros encontrados
                 </div>
             </div>
-            
-            <!-- FILTROS POR CATEGORÍA -->
-            <div class="books-filter">
-                <button class="filter-btn active" data-filter="all">Todos</button>
-                <button class="filter-btn" data-filter="generales">Generales</button>
-                <button class="filter-btn" data-filter="javascript">JavaScript</button>
-                <button class="filter-btn" data-filter="typescript">TypeScript</button>
-                <button class="filter-btn" data-filter="python">Python</button>
-                <button class="filter-btn" data-filter="ruby">Ruby</button>
-                <button class="filter-btn" data-filter="rust">Rust</button>
-                <button class="filter-btn" data-filter="php">PHP</button>
-                <button class="filter-btn" data-filter="haskell">Haskell</button>
-                <button class="filter-btn" data-filter="golang">Golang</button>
-                <button class="filter-btn" data-filter="kotlin">Kotlin</button>
-                <button class="filter-btn" data-filter="java">Java</button>
-                <button class="filter-btn" data-filter="r">R</button>
-                <button class="filter-btn" data-filter="react">React</button>
-                <button class="filter-btn" data-filter="qwik">Qwik</button>
-                <button class="filter-btn" data-filter="herramientas">Herramientas</button>
-                <button class="filter-btn" data-filter="basesdatos">Bases de Datos</button>
+
+            <!-- FILTROS -->
+            <div class="filters-wrapper" id="filtersWrapper"></div>
+
+            <!-- GRID -->
+            <div class="books-grid" id="booksContainer"></div>
+
+            <!-- NO RESULTS -->
+            <div class="no-results" id="noResults" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No se encontraron resultados</h3>
+                <p>Intenta con otros términos de búsqueda o selecciona otra categoría.</p>
+                <button class="btn btn-primary btn-sm" onclick="resetFilters()">
+                    <i class="fas fa-undo"></i> Limpiar filtros
+                </button>
             </div>
-            
-            <!-- LIBROS PAGINADOS -->
-            <div class="books-grid" id="booksContainer">
-                <!-- Los libros se cargan aquí -->
-            </div>
-            
+
             <!-- PAGINACIÓN -->
-            <div class="pagination">
+            <div class="pagination" id="pagination">
                 <button id="prevPage" class="pagination-btn" disabled>
                     <i class="fas fa-chevron-left"></i> Anterior
                 </button>
-                
-                <div class="page-numbers" id="pageNumbers">
-                    <!-- Números de página generados aquí -->
-                </div>
-                
+                <div class="page-numbers" id="pageNumbers"></div>
                 <button id="nextPage" class="pagination-btn">
                     Siguiente <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
-            
-            <!-- CONTADOR DE LIBROS -->
+
+            <!-- CONTADOR -->
             <div class="books-counter">
                 <div class="counter-item">
                     <i class="fas fa-book"></i>
@@ -1352,40 +1487,43 @@
     </section>
 
     <!-- FEATURES -->
-    <section class="features" id="features">
+    <section class="section" id="features">
         <div class="container">
             <div class="section-header">
-                <span class="section-subtitle">Por qué esta biblioteca</span>
+                <span class="section-eyebrow">
+                    <i class="fas fa-star"></i>
+                    Por qué esta biblioteca
+                </span>
                 <h2 class="section-title">Características Únicas</h2>
             </div>
-            
+
             <div class="features-grid">
-                <div class="feature">
-                    <div class="feature-icon">
-                        <i class="fas fa-free-code-camp"></i>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                        <i class="fas fa-gift"></i>
                     </div>
                     <h3>100% Gratuito</h3>
                     <p>Todos los libros son completamente gratuitos, sin suscripciones ni pagos ocultos.</p>
                 </div>
-                
-                <div class="feature">
-                    <div class="feature-icon">
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #6366f1, #4f46e5);">
                         <i class="fas fa-filter"></i>
                     </div>
                     <h3>Bien Organizado</h3>
                     <p>Categorías claras y filtros inteligentes para encontrar exactamente lo que necesitas.</p>
                 </div>
-                
-                <div class="feature">
-                    <div class="feature-icon">
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #ec4899, #db2777);">
                         <i class="fas fa-external-link-alt"></i>
                     </div>
                     <h3>Acceso Directo</h3>
                     <p>Enlaces directos a los recursos, sin intermediarios ni páginas de registro.</p>
                 </div>
-                
-                <div class="feature">
-                    <div class="feature-icon">
+
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #06b6d4, #0891b2);">
                         <i class="fas fa-sync-alt"></i>
                     </div>
                     <h3>Actualizado Regularmente</h3>
@@ -1399,524 +1537,137 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-about">
+                <div class="footer-brand">
                     <img src="https://8upload.com/image/fcc22cf6f08826dd/20_sin_t__tulo_20251216232008.png" 
                          alt="The Geek Cubans+ Logo" 
                          class="footer-logo">
-                    <div class="logo-text" style="font-size: 1.3rem; margin-bottom: var(--spacing-md);">TheGeek<span>Cubans+</span></div>
+                    <div class="logo-text">TheGeek<span>Cubans+</span></div>
                     <p>Biblioteca digital de programación gratuita mantenida por The Geek Cubans+. Recursos cuidadosamente seleccionados para desarrolladores.</p>
                     <div class="social-links">
-                        <a href="https://www.facebook.com/share/1BcLAdFFNh/" class="social-link" target="_blank">
-                            <i class="fab fa-facebook"></i>
+                        <a href="https://www.facebook.com/share/1BcLAdFFNh/" class="social-link" target="_blank" rel="noopener" aria-label="Facebook">
+                            <i class="fab fa-facebook-f"></i>
                         </a>
-                        <a href="https://t.me/TheGeekCubans" class="social-link" target="_blank">
-                            <i class="fab fa-telegram"></i>
+                        <a href="https://t.me/TheGeekCubans" class="social-link" target="_blank" rel="noopener" aria-label="Telegram">
+                            <i class="fab fa-telegram-plane"></i>
                         </a>
-                        <a href="https://x.com/Sin_Red18" class="social-link" target="_blank">
-                            <i class="fab fa-twitter"></i>
+                        <a href="https://x.com/Sin_Red18" class="social-link" target="_blank" rel="noopener" aria-label="Twitter">
+                            <i class="fab fa-x-twitter"></i>
                         </a>
                     </div>
                 </div>
-                
+
                 <div>
                     <h4>Enlaces Rápidos</h4>
                     <ul class="footer-links">
-                        <li><a href="#home">Inicio</a></li>
-                        <li><a href="#categorias">Categorías</a></li>
-                        <li><a href="#libros">Libros</a></li>
-                        <li><a href="#features">Características</a></li>
+                        <li><a href="#home"><i class="fas fa-home"></i> Inicio</a></li>
+                        <li><a href="#categorias"><i class="fas fa-th-large"></i> Categorías</a></li>
+                        <li><a href="#libros"><i class="fas fa-book"></i> Libros</a></li>
+                        <li><a href="#features"><i class="fas fa-star"></i> Características</a></li>
                     </ul>
                 </div>
-                
+
                 <div>
                     <h4>Categorías</h4>
                     <ul class="footer-links">
-                        <li><a href="#libros" data-filter="javascript">JavaScript</a></li>
-                        <li><a href="#libros" data-filter="python">Python</a></li>
-                        <li><a href="#libros" data-filter="typescript">TypeScript</a></li>
-                        <li><a href="#libros" data-filter="rust">Rust</a></li>
+                        <li><a href="#libros" data-filter="javascript"><i class="fab fa-js"></i> JavaScript</a></li>
+                        <li><a href="#libros" data-filter="python"><i class="fab fa-python"></i> Python</a></li>
+                        <li><a href="#libros" data-filter="typescript"><i class="fas fa-code"></i> TypeScript</a></li>
+                        <li><a href="#libros" data-filter="rust"><i class="fas fa-gear"></i> Rust</a></li>
                     </ul>
                 </div>
-                
+
                 <div>
                     <h4>Contacto</h4>
                     <ul class="footer-links">
-                        <li><i class="fab fa-facebook"></i> Cuba Tech 2</li>
-                        <li><i class="fab fa-telegram"></i> @TheGeekCubans</li>
-                        <li><i class="fab fa-twitter"></i> @Sin_Red18</li>
-                        <li><i class="fas fa-globe"></i> disneywebsolutions.com</li>
+                        <li><span><i class="fab fa-facebook"></i> Cuba Tech 2</span></li>
+                        <li><span><i class="fab fa-telegram"></i> @TheGeekCubans</span></li>
+                        <li><span><i class="fab fa-twitter"></i> @Sin_Red18</span></li>
+                        <li><span><i class="fas fa-globe"></i> disneywebsolutions.com</span></li>
                     </ul>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
-                <p>&copy; <span id="currentYear">2025</span> The Geek Cubans+. Biblioteca de Programación Gratuita.
-                   
-                </p>
+                <p>&copy; <span id="currentYear">2025</span> The Geek Cubans+. Biblioteca de Programación Gratuita.</p>
             </div>
         </div>
     </footer>
 
     <script>
-        // Datos de libros actualizados según tu lista exacta (37 libros)
-const books = [
-    // 👨‍💻 Generales (2 libros)
-    {
-        id: 1,
-        title: "97 cosas que todo programador debe saber",
-        author: "Kevlin Henney",
-        description: "Colección de 97 consejos y recomendaciones de expertos para profesionales de la programación.",
-        category: "generales",
-        tags: ["Consejos", "Mejores prácticas", "Experiencia"],
-        icon: "fas fa-lightbulb",
-        color: "#10b981",
-        url: "https://97cosas.com/programador/"
-    },
-    {
-        id: 2,
-        title: "Los apuntes de Majo",
-        author: "Majo Ledesma",
-        description: "Recopilación de apuntes y conceptos fundamentales de programación.",
-        category: "generales",
-        tags: ["Apuntes", "Fundamentos", "Estudio"],
-        icon: "fas fa-book",
-        color: "#3b82f6",
-        url: "https://losapuntesdemajo.vercel.app/"
-    },
+        // ===== DATA =====
+        const books = [
+            { id: 1, title: "97 cosas que todo programador debe saber", author: "Kevlin Henney", description: "Colección de 97 consejos y recomendaciones de expertos para profesionales de la programación.", category: "generales", tags: ["Consejos", "Mejores prácticas", "Experiencia"], icon: "fas fa-lightbulb", color: "#10b981", url: "https://97cosas.com/programador/" },
+            { id: 2, title: "Los apuntes de Majo", author: "Majo Ledesma", description: "Recopilación de apuntes y conceptos fundamentales de programación.", category: "generales", tags: ["Apuntes", "Fundamentos", "Estudio"], icon: "fas fa-book", color: "#3b82f6", url: "https://losapuntesdemajo.vercel.app/" },
+            { id: 3, title: "Eloquent JavaScript", author: "Marijn Haverbeke", description: "Considerado uno de los mejores libros para aprender JavaScript moderno. Disponible en PDF, HTML, Epub, Mobi.", category: "javascript", tags: ["JavaScript", "Moderno", "Completo"], icon: "fab fa-js", color: "#f59e0b", url: "https://midu.link/eloquent" },
+            { id: 4, title: "JavaScript, ¡Inspírate!", author: "Ulises Gascón", description: "Recursos inspiradores para aprender y dominar JavaScript (eBook).", category: "javascript", tags: ["JavaScript", "Inspiración", "eBook"], icon: "fab fa-js", color: "#3b82f6", url: "https://leanpub.com/javascript-inspirate" },
+            { id: 5, title: "JavaScript Moderno", author: "Ilya Kantor", description: "Guía completa de JavaScript moderno y sus características (HTML).", category: "javascript", tags: ["JavaScript", "Moderno", "ES6+"], icon: "fab fa-js", color: "#10b981", url: "https://es.javascript.info/" },
+            { id: 6, title: "MDN: Guía de JavaScript", author: "MDN Web Docs", description: "Guía oficial de Mozilla Developer Network para JavaScript (HTML).", category: "javascript", tags: ["JavaScript", "Oficial", "MDN"], icon: "fab fa-js", color: "#06b6d4", url: "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide" },
+            { id: 7, title: "Introducción a TypeScript", author: "Emmanuel Valverde Ramos", description: "Primeros pasos en TypeScript para desarrolladores JavaScript (HTML).", category: "typescript", tags: ["TypeScript", "Introducción", "JavaScript"], icon: "fas fa-code", color: "#3b82f6", url: "https://khru.gitbooks.io/typescript/" },
+            { id: 8, title: "TypeScript en Profundidad", author: "Basarat Ali Syed", description: "Estudio profundo de las características avanzadas de TypeScript (HTML).", category: "typescript", tags: ["TypeScript", "Avanzado", "Profundidad"], icon: "fas fa-code", color: "#10b981", url: "https://github.com/melissarofman/typescript-book" },
+            { id: 9, title: "Introducción a TypeScript", author: "Adictos al trabajo", description: "Guía práctica para comenzar con TypeScript.", category: "typescript", tags: ["TypeScript", "Práctico", "Introducción"], icon: "fas fa-code", color: "#8b5cf6", url: "https://mega.nz/file/TldlTZID#1A90Wn8xYloDvekX8rQewI3Yh8HMJXlufRUEWEcOzNU" },
+            { id: 10, title: "TypeScript para Principantes", author: "Envato Tuts+", description: "Tutorial paso a paso para aprender TypeScript desde cero.", category: "typescript", tags: ["TypeScript", "Principiantes", "Tutorial"], icon: "fas fa-code", color: "#ef4444", url: "https://mega.nz/file/7hdwEY6b#ESsixH9wCUFhUugkRq8BEa1uZlzFXCJX6QxHdL5Yz9Q" },
+            { id: 11, title: "Manual de TypeScript", author: "Emmanuel Valverde", description: "Manual completo de referencia para TypeScript.", category: "typescript", tags: ["TypeScript", "Manual", "Referencia"], icon: "fas fa-code", color: "#f59e0b", url: "https://mega.nz/#!qwcFDZ7a!ggLXIZ4c-O1Do0OEuvK0Mz8k39LvYQwdaJ2LtKKxgsE" },
+            { id: 12, title: "Uso avanzado de TypeScript", author: "Nelio Software", description: "Aplicación práctica de TypeScript en proyectos reales (HTML).", category: "typescript", tags: ["TypeScript", "Avanzado", "Práctico"], icon: "fas fa-code", color: "#06b6d4", url: "https://neliosoftware.com/es/blog/uso-avanzado-de-typescript/" },
+            { id: 13, title: "Aprendizaje TypeScript", author: "RipTutorial", description: "Guía estructurada para aprender TypeScript de manera efectiva (PDF).", category: "typescript", tags: ["TypeScript", "Aprendizaje", "Tutorial"], icon: "fas fa-code", color: "#ec4899", url: "https://riptutorial.com/Download/typescript-es.pdf" },
+            { id: 14, title: "Aprende Python", author: "Sergio Delgado Quintero", description: "Introducción completa a Python para principiantes (PDF).", category: "python", tags: ["Python", "Principiantes", "Introducción"], icon: "fab fa-python", color: "#3b82f6", url: "https://uneweb.edu.ve/tuto-docs/libro-python.pdf" },
+            { id: 15, title: "Python para todos", author: "Raúl González Duque", description: "Guía amigable para aprender Python desde cero (PDF).", category: "python", tags: ["Python", "Todos los niveles", "Guía"], icon: "fab fa-python", color: "#10b981", url: "https://launchpadlibrarian.net/18980633/Python%20para%20todos.pdf" },
+            { id: 16, title: "Aprenda a pensar como un programador con Python", author: "Allen Downey, Jeffrey Elkner, Chris Meyers", description: "Enfoque en el pensamiento computacional usando Python (PDF).", category: "python", tags: ["Python", "Pensamiento computacional", "Fundamentos"], icon: "fab fa-python", color: "#8b5cf6", url: "https://argentinaenpython.com/quiero-aprender-python/aprenda-a-pensar-como-un-programador-con-python.pdf" },
+            { id: 17, title: "Python para todos, Explorando la información con Python 3", author: "Charles R. Severance", description: "Python aplicado al análisis y exploración de datos (PDF).", category: "python", tags: ["Python", "Análisis de datos", "Python 3"], icon: "fab fa-python", color: "#ef4444", url: "https://do1.dr-chuck.com/pythonlearn/ES_es/pythonlearn.pdf" },
+            { id: 18, title: "Aprende a programar con Ruby", author: "RubySur", description: "Introducción al lenguaje Ruby para principiantes (HTML).", category: "ruby", tags: ["Ruby", "Principiantes", "Introducción"], icon: "fas fa-gem", color: "#ef4444", url: "http://rubysur.org/aprende.a.programar" },
+            { id: 19, title: "Aprendizaje Rust", author: "Riptutorial", description: "Guía estructurada para aprender Rust desde cero (PDF).", category: "rust", tags: ["Rust", "Aprendizaje", "Guía"], icon: "fas fa-gear", color: "#f59e0b", url: "https://riptutorial.com/Download/rust-es.pdf" },
+            { id: 20, title: "El Lenguaje de Programación Rust - 2016", author: "Jose Narvaez", description: "Primera edición traducida del libro oficial de Rust (HTML).", category: "rust", tags: ["Rust", "Oficial", "2016"], icon: "fas fa-gear", color: "#3b82f6", url: "https://goyox86.github.io/elpr/README.html" },
+            { id: 21, title: "El Lenguaje de Programación Rust - 2024", author: "RustLang en Español", description: "Edición actualizada del libro oficial de Rust en español (PDF).", category: "rust", tags: ["Rust", "Oficial", "2024"], icon: "fas fa-gear", color: "#10b981", url: "https://book.rustlang-es.org/print" },
+            { id: 22, title: "Comprehensive Rust", author: "Google", description: "Workshop completo de Rust preparado por Google, en forma de taller (PDF).", category: "rust", tags: ["Rust", "Google", "Workshop"], icon: "fas fa-gear", color: "#8b5cf6", url: "https://google.github.io/comprehensive-rust/es/print.html" },
+            { id: 23, title: "Rust para C#/.NET Developers", author: "Microsoft", description: "Ofrece comparaciones sencillas para entender las diferencias entre lenguajes (PDF).", category: "rust", tags: ["Rust", "C#", ".NET", "Comparación"], icon: "fas fa-gear", color: "#06b6d4", url: "https://dotnet-book.rustlang-es.org/print" },
+            { id: 24, title: "PHP, la manera correcta", author: "Josh Lockhart, Phil Sturgeon", description: "Mejores prácticas y estándares para desarrollo PHP moderno (HTML).", category: "php", tags: ["PHP", "Mejores prácticas", "Moderno"], icon: "fab fa-php", color: "#8b5cf6", url: "https://phpdevenezuela.github.io/php-the-right-way/" },
+            { id: 25, title: "Programación en PHP a través de ejemplos", author: "Manuel Palomo e Ildefonso Montero", description: "Aprende PHP mediante ejemplos prácticos y reales (PDF).", category: "php", tags: ["PHP", "Ejemplos", "Práctico"], icon: "fab fa-php", color: "#ef4444", url: "https://mega.nz/file/AFIkhRpC#8muP4I2jZRiNirbQmXDMBDf8QPxw5HkbbaGk2xzDvNE" },
+            { id: 26, title: "Piensa en Haskell", author: "José A. Alonso Jiménez", description: "Introducción al pensamiento funcional con Haskell (PDF).", category: "haskell", tags: ["Haskell", "Funcional", "Pensamiento"], icon: "fas fa-lambda", color: "#f59e0b", url: "http://www.cs.us.es/~jalonso/publicaciones/Piensa_en_Haskell.pdf" },
+            { id: 27, title: "¡Aprende Haskell por el bien de todos!", author: "Varios autores", description: "Guía completa para aprender Haskell (HTML).", category: "haskell", tags: ["Haskell", "Aprendizaje", "Completo"], icon: "fas fa-lambda", color: "#3b82f6", url: "http://aprendehaskell.es/main.html" },
+            { id: 28, title: "El pequeño libro de Go", author: "Karl Seguin", description: "Guía concisa para comenzar con el lenguaje Go (PDF).", category: "golang", tags: ["Go", "Golang", "Concisa"], icon: "fab fa-golang", color: "#06b6d4", url: "https://raulexposito.com/estaticos/pdf/go.pdf" },
+            { id: 29, title: "Go en Español", author: "Nacho Pacheco", description: "Recursos y guías para aprender Go en español (HTML).", category: "golang", tags: ["Go", "Golang", "Español"], icon: "fab fa-golang", color: "#3b82f6", url: "https://nachopacheco.gitbooks.io/go-es/content/doc" },
+            { id: 30, title: "Curso programación Android en Kotlin", author: "AristiDevs", description: "Desarrollo de aplicaciones Android usando Kotlin (HTML).", category: "kotlin", tags: ["Kotlin", "Android", "Mobile"], icon: "fab fa-android", color: "#10b981", url: "https://cursokotlin.com/curso-programacion-kotlin-android/" },
+            { id: 31, title: "Fundamentos de programación en Java", author: "Jorge Martínez Ladrón", description: "Bases sólidas de programación usando el lenguaje Java (PDF).", category: "java", tags: ["Java", "Fundamentos", "Programación"], icon: "fab fa-java", color: "#ef4444", url: "https://es.slideshare.net/slideshow/java-fundamentos/23333338" },
+            { id: 32, title: "R para Ciencia de Datos", author: "Hadley Wickham y Garrett Grolemund", description: "Uso de R para análisis y visualización de datos (HTML).", category: "r", tags: ["R", "Ciencia de datos", "Análisis"], icon: "fas fa-chart-line", color: "#8b5cf6", url: "https://es.r4ds.hadley.nz/" },
+            { id: 33, title: "React: De aprendiz a maestro", author: "Raúl Expósito", description: "Camino completo para dominar React desde cero (PDF).", category: "react", tags: ["React", "JavaScript", "Frontend"], icon: "fab fa-react", color: "#06b6d4", url: "https://raulexposito.com/estaticos/pdf/survivejs-react-es.pdf" },
+            { id: 34, title: "Qwik: Desde cero a producción", author: "Anartz Mugika", description: "Guía completa para construir aplicaciones con Qwik (HTML).", category: "qwik", tags: ["Qwik", "Framework", "Frontend"], icon: "fas fa-bolt", color: "#3b82f6", url: "https://qwik-book-spanish.netlify.app/" },
+            { id: 35, title: "Pro Git", author: "Scott Chacon y Ben Straub", description: "La guía definitiva para Git, desde básico hasta avanzado (PDF).", category: "herramientas", tags: ["Git", "Control de versiones", "Guía"], icon: "fab fa-git-alt", color: "#f59e0b", url: "https://github.com/progit/progit2-es/releases/download/2.1.23/progit.pdf" },
+            { id: 36, title: "Tutorial de SQL", author: "Rubén Alvarez", description: "Tutorial práctico para aprender SQL desde lo básico (HTML).", category: "basesdatos", tags: ["SQL", "Bases de datos", "Tutorial"], icon: "fas fa-database", color: "#3b82f6", url: "http://www.desarrolloweb.com/manuales/9/" },
+            { id: 37, title: "Manual de SQL", author: "Jorge Sanchez Asenjo", description: "Manual de referencia completo para consultas SQL, basado en Oracle (HTML).", category: "basesdatos", tags: ["SQL", "Manual", "Referencia", "Oracle"], icon: "fas fa-database", color: "#10b981", url: "http://jorgesanchez.net/manuales/sql/intro-sql-sql2016.html" }
+        ];
 
-    // 🟨 JavaScript (4 libros)
-    {
-        id: 3,
-        title: "Eloquent JavaScript",
-        author: "Marijn Haverbeke",
-        description: "Considerado uno de los mejores libros para aprender JavaScript moderno. Disponible en PDF, HTML, Epub, Mobi.",
-        category: "javascript",
-        tags: ["JavaScript", "Moderno", "Completo"],
-        icon: "fab fa-js",
-        color: "#f59e0b",
-        url: "https://midu.link/eloquent"
-    },
-    {
-        id: 4,
-        title: "JavaScript, ¡Inspírate!",
-        author: "Ulises Gascón",
-        description: "Recursos inspiradores para aprender y dominar JavaScript (eBook).",
-        category: "javascript",
-        tags: ["JavaScript", "Inspiración", "eBook"],
-        icon: "fab fa-js",
-        color: "#3b82f6",
-        url: "https://leanpub.com/javascript-inspirate"
-    },
-    {
-        id: 5,
-        title: "JavaScript Moderno",
-        author: "Ilya Kantor",
-        description: "Guía completa de JavaScript moderno y sus características (HTML).",
-        category: "javascript",
-        tags: ["JavaScript", "Moderno", "ES6+"],
-        icon: "fab fa-js",
-        color: "#10b981",
-        url: "https://es.javascript.info/"
-    },
-    {
-        id: 6,
-        title: "MDN: Guía de JavaScript",
-        author: "MDN Web Docs",
-        description: "Guía oficial de Mozilla Developer Network para JavaScript (HTML).",
-        category: "javascript",
-        tags: ["JavaScript", "Oficial", "MDN"],
-        icon: "fab fa-js",
-        color: "#06b6d4",
-        url: "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide"
-    },
+        const categories = [
+            { id: "generales", name: "Generales", icon: "fas fa-book", description: "Libros introductorios y fundamentos de programación para comenzar tu viaje en el desarrollo de software.", count: 2, color: "#6366f1" },
+            { id: "javascript", name: "JavaScript", icon: "fab fa-js", description: "Todo sobre el lenguaje de la web: ES6+, Node.js, React, Vue, Angular y desarrollo frontend/backend.", count: 4, color: "#f59e0b" },
+            { id: "typescript", name: "TypeScript", icon: "fas fa-code", description: "JavaScript con tipado estático, ideal para proyectos grandes y mantenibles.", count: 7, color: "#3b82f6" },
+            { id: "python", name: "Python", icon: "fab fa-python", description: "Desde fundamentos hasta desarrollo web con Django y Flask, análisis de datos y machine learning.", count: 4, color: "#10b981" },
+            { id: "ruby", name: "Ruby", icon: "fas fa-gem", description: "Lenguaje de programación dinámico y de código abierto centrado en la simplicidad y productividad.", count: 1, color: "#ef4444" },
+            { id: "rust", name: "Rust", icon: "fas fa-gear", description: "Lenguaje de programación de sistemas con foco en seguridad, velocidad y concurrencia.", count: 5, color: "#f97316" },
+            { id: "php", name: "PHP", icon: "fab fa-php", description: "Lenguaje de programación para desarrollo web del lado del servidor.", count: 2, color: "#8b5cf6" },
+            { id: "haskell", name: "Haskell", icon: "fas fa-lambda", description: "Lenguaje de programación funcional puro con sistema de tipos fuerte y estático.", count: 2, color: "#06b6d4" },
+            { id: "golang", name: "Golang", icon: "fab fa-golang", description: "Lenguaje compilado y concurrente desarrollado por Google, simple y eficiente.", count: 2, color: "#06b6d4" },
+            { id: "kotlin", name: "Kotlin", icon: "fab fa-android", description: "Lenguaje de programación moderno que se ejecuta en la JVM, ideal para Android.", count: 1, color: "#10b981" },
+            { id: "java", name: "Java", icon: "fab fa-java", description: "Lenguaje de programación orientado a objetos, robusto y multiplataforma.", count: 1, color: "#ef4444" },
+            { id: "r", name: "R", icon: "fas fa-chart-line", description: "Lenguaje y entorno para computación estadística y gráficos.", count: 1, color: "#8b5cf6" },
+            { id: "react", name: "React", icon: "fab fa-react", description: "Biblioteca de JavaScript para construir interfaces de usuario interactivas.", count: 1, color: "#06b6d4" },
+            { id: "qwik", name: "Qwik", icon: "fas fa-bolt", description: "Framework web con resumibilidad instantánea para aplicaciones ultra-rápidas.", count: 1, color: "#3b82f6" },
+            { id: "herramientas", name: "Herramientas", icon: "fas fa-tools", description: "Recursos para aprender herramientas esenciales como Git para el desarrollo de software.", count: 1, color: "#f59e0b" },
+            { id: "basesdatos", name: "Bases de Datos", icon: "fas fa-database", description: "SQL y administración de bases de datos para almacenamiento y gestión de información.", count: 2, color: "#3b82f6" }
+        ];
 
-    // 🟦 TypeScript (7 libros)
-    {
-        id: 7,
-        title: "Introducción a TypeScript",
-        author: "Emmanuel Valverde Ramos",
-        description: "Primeros pasos en TypeScript para desarrolladores JavaScript (HTML).",
-        category: "typescript",
-        tags: ["TypeScript", "Introducción", "JavaScript"],
-        icon: "fas fa-code",
-        color: "#3b82f6",
-        url: "https://khru.gitbooks.io/typescript/"
-    },
-    {
-        id: 8,
-        title: "TypeScript en Profundidad",
-        author: "Basarat Ali Syed, traducido por Melissa Rofman",
-        description: "Estudio profundo de las características avanzadas de TypeScript (HTML).",
-        category: "typescript",
-        tags: ["TypeScript", "Avanzado", "Profundidad"],
-        icon: "fas fa-code",
-        color: "#10b981",
-        url: "https://github.com/melissarofman/typescript-book"
-    },
-    {
-        id: 9,
-        title: "Introducción a TypeScript",
-        author: "Adictos al trabajo",
-        description: "Guía práctica para comenzar con TypeScript.",
-        category: "typescript",
-        tags: ["TypeScript", "Práctico", "Introducción"],
-        icon: "fas fa-code",
-        color: "#8b5cf6",
-        url: "https://mega.nz/file/TldlTZID#1A90Wn8xYloDvekX8rQewI3Yh8HMJXlufRUEWEcOzNU"
-    },
-    {
-        id: 10,
-        title: "TypeScript para Principantes",
-        author: "Envato Tuts+",
-        description: "Tutorial paso a paso para aprender TypeScript desde cero.",
-        category: "typescript",
-        tags: ["TypeScript", "Principiantes", "Tutorial"],
-        icon: "fas fa-code",
-        color: "#ef4444",
-        url: "https://mega.nz/file/7hdwEY6b#ESsixH9wCUFhUugkRq8BEa1uZlzFXCJX6QxHdL5Yz9Q"
-    },
-    {
-        id: 11,
-        title: "Manual de TypeScript",
-        author: "Emmanuel Valverde y Pedro Hernández-Mora",
-        description: "Manual completo de referencia para TypeScript.",
-        category: "typescript",
-        tags: ["TypeScript", "Manual", "Referencia"],
-        icon: "fas fa-code",
-        color: "#f59e0b",
-        url: "https://mega.nz/#!qwcFDZ7a!ggLXIZ4c-O1Do0OEuvK0Mz8k39LvYQwdaJ2LtKKxgsE"
-    },
-    {
-        id: 12,
-        title: "Uso avanzado de TypeScript en un ejemplo real",
-        author: "Nelio Software",
-        description: "Aplicación práctica de TypeScript en proyectos reales (HTML).",
-        category: "typescript",
-        tags: ["TypeScript", "Avanzado", "Práctico"],
-        icon: "fas fa-code",
-        color: "#06b6d4",
-        url: "https://neliosoftware.com/es/blog/uso-avanzado-de-typescript/"
-    },
-    {
-        id: 13,
-        title: "Aprendizaje TypeScript",
-        author: "RipTutorial",
-        description: "Guía estructurada para aprender TypeScript de manera efectiva (PDF).",
-        category: "typescript",
-        tags: ["TypeScript", "Aprendizaje", "Tutorial"],
-        icon: "fas fa-code",
-        color: "#ec4899",
-        url: "https://riptutorial.com/Download/typescript-es.pdf"
-    },
-
-    // 🐍 Python (4 libros)
-    {
-        id: 14,
-        title: "Aprende Python",
-        author: "Sergio Delgado Quintero",
-        description: "Introducción completa a Python para principiantes (PDF).",
-        category: "python",
-        tags: ["Python", "Principiantes", "Introducción"],
-        icon: "fab fa-python",
-        color: "#3b82f6",
-        url: "https://uneweb.edu.ve/tuto-docs/libro-python.pdf"
-    },
-    {
-        id: 15,
-        title: "Python para todos",
-        author: "Raúl González Duque",
-        description: "Guía amigable para aprender Python desde cero (PDF).",
-        category: "python",
-        tags: ["Python", "Todos los niveles", "Guía"],
-        icon: "fab fa-python",
-        color: "#10b981",
-        url: "https://launchpadlibrarian.net/18980633/Python%20para%20todos.pdf"
-    },
-    {
-        id: 16,
-        title: "Aprenda a pensar como un programador con Python",
-        author: "Allen Downey, Jeffrey Elkner, Chris Meyers",
-        description: "Enfoque en el pensamiento computacional usando Python (PDF).",
-        category: "python",
-        tags: ["Python", "Pensamiento computacional", "Fundamentos"],
-        icon: "fab fa-python",
-        color: "#8b5cf6",
-        url: "https://argentinaenpython.com/quiero-aprender-python/aprenda-a-pensar-como-un-programador-con-python.pdf"
-    },
-    {
-        id: 17,
-        title: "Python para todos, Explorando la información con Python 3",
-        author: "Charles R. Severance y colaboradores",
-        description: "Python aplicado al análisis y exploración de datos (PDF).",
-        category: "python",
-        tags: ["Python", "Análisis de datos", "Python 3"],
-        icon: "fab fa-python",
-        color: "#ef4444",
-        url: "https://do1.dr-chuck.com/pythonlearn/ES_es/pythonlearn.pdf"
-    },
-
-    // ♦️ Ruby (1 libro)
-    {
-        id: 18,
-        title: "Aprende a programar con Ruby",
-        author: "RubySur",
-        description: "Introducción al lenguaje Ruby para principiantes (HTML).",
-        category: "ruby",
-        tags: ["Ruby", "Principiantes", "Introducción"],
-        icon: "fas fa-gem",
-        color: "#ef4444",
-        url: "http://rubysur.org/aprende.a.programar"
-    },
-
-    // ⚙️ Rust (5 libros)
-    {
-        id: 19,
-        title: "Aprendizaje Rust",
-        author: "Riptutorial",
-        description: "Guía estructurada para aprender Rust desde cero (PDF).",
-        category: "rust",
-        tags: ["Rust", "Aprendizaje", "Guía"],
-        icon: "fas fa-gear",
-        color: "#f59e0b",
-        url: "https://riptutorial.com/Download/rust-es.pdf"
-    },
-    {
-        id: 20,
-        title: "El Lenguaje de Programación Rust - 2016",
-        author: "Jose Narvaez",
-        description: "Primera edición traducida del libro oficial de Rust (HTML).",
-        category: "rust",
-        tags: ["Rust", "Oficial", "2016"],
-        icon: "fas fa-gear",
-        color: "#3b82f6",
-        url: "https://goyox86.github.io/elpr/README.html"
-    },
-    {
-        id: 21,
-        title: "El Lenguaje de Programación Rust - 2024",
-        author: "RustLang en Español",
-        description: "Edición actualizada del libro oficial de Rust en español (PDF).",
-        category: "rust",
-        tags: ["Rust", "Oficial", "2024"],
-        icon: "fas fa-gear",
-        color: "#10b981",
-        url: "https://book.rustlang-es.org/print"
-    },
-    {
-        id: 22,
-        title: "Comprehensive Rust",
-        author: "Google",
-        description: "Workshop completo de Rust preparado por Google, en forma de taller (PDF).",
-        category: "rust",
-        tags: ["Rust", "Google", "Workshop"],
-        icon: "fas fa-gear",
-        color: "#8b5cf6",
-        url: "https://google.github.io/comprehensive-rust/es/print.html"
-    },
-    {
-        id: 23,
-        title: "Rust para C#/.NET Developers",
-        author: "Microsoft, traducido por RustLang en Español",
-        description: "Ofrece comparaciones sencillas para entender las diferencias entre lenguajes (PDF).",
-        category: "rust",
-        tags: ["Rust", "C#", ".NET", "Comparación"],
-        icon: "fas fa-gear",
-        color: "#06b6d4",
-        url: "https://dotnet-book.rustlang-es.org/print"
-    },
-
-    // 🐘 PHP (2 libros)
-    {
-        id: 24,
-        title: "PHP, la manera correcta",
-        author: "Josh Lockhart, Phil Sturgeon",
-        description: "Mejores prácticas y estándares para desarrollo PHP moderno (HTML).",
-        category: "php",
-        tags: ["PHP", "Mejores prácticas", "Moderno"],
-        icon: "fab fa-php",
-        color: "#8b5cf6",
-        url: "https://phpdevenezuela.github.io/php-the-right-way/"
-    },
-    {
-        id: 25,
-        title: "Programación en PHP a través de ejemplos",
-        author: "Manuel Palomo e Ildefonso Montero",
-        description: "Aprende PHP mediante ejemplos prácticos y reales (PDF).",
-        category: "php",
-        tags: ["PHP", "Ejemplos", "Práctico"],
-        icon: "fab fa-php",
-        color: "#ef4444",
-        url: "https://mega.nz/file/AFIkhRpC#8muP4I2jZRiNirbQmXDMBDf8QPxw5HkbbaGk2xzDvNE"
-    },
-
-    // 🤔 Haskell (2 libros)
-    {
-        id: 26,
-        title: "Piensa en Haskell",
-        author: "José A. Alonso Jiménez, Mª José Hidalgo Doblado",
-        description: "Introducción al pensamiento funcional con Haskell (PDF).",
-        category: "haskell",
-        tags: ["Haskell", "Funcional", "Pensamiento"],
-        icon: "fas fa-lambda",
-        color: "#f59e0b",
-        url: "http://www.cs.us.es/~jalonso/publicaciones/Piensa_en_Haskell.pdf"
-    },
-    {
-        id: 27,
-        title: "¡Aprende Haskell por el bien de todos!",
-        author: "Varios autores",
-        description: "Guía completa para aprender Haskell (HTML).",
-        category: "haskell",
-        tags: ["Haskell", "Aprendizaje", "Completo"],
-        icon: "fas fa-lambda",
-        color: "#3b82f6",
-        url: "http://aprendehaskell.es/main.html"
-    },
-
-    // 🐹 Golang (2 libros) - CORREGIDOS
-    {
-        id: 28,
-        title: "El pequeño libro de Go",
-        author: "Karl Seguin (traducido por Raúl Exposito)",
-        description: "Guía concisa para comenzar con el lenguaje Go (PDF).",
-        category: "golang",
-        tags: ["Go", "Golang", "Concisa"],
-        icon: "fab fa-golang",
-        color: "#06b6d4",
-        url: "https://raulexposito.com/estaticos/pdf/go.pdf"
-    },
-    {
-        id: 29,
-        title: "Go en Español",
-        author: "Nacho Pacheco",
-        description: "Recursos y guías para aprender Go en español (HTML).",
-        category: "golang",
-        tags: ["Go", "Golang", "Español"],
-        icon: "fab fa-golang",
-        color: "#3b82f6",
-        url: "https://nachopacheco.gitbooks.io/go-es/content/doc"
-    },
-
-    // 🤖 Kotlin (1 libro)
-    {
-        id: 30,
-        title: "Curso programación Android en Kotlin",
-        author: "AristiDevs",
-        description: "Desarrollo de aplicaciones Android usando Kotlin (HTML).",
-        category: "kotlin",
-        tags: ["Kotlin", "Android", "Mobile"],
-        icon: "fab fa-android",
-        color: "#10b981",
-        url: "https://cursokotlin.com/curso-programacion-kotlin-android/"
-    },
-
-    // ☕ Java (1 libro)
-    {
-        id: 31,
-        title: "Fundamentos de programación en Java",
-        author: "Jorge Martínez Ladrón",
-        description: "Bases sólidas de programación usando el lenguaje Java (PDF).",
-        category: "java",
-        tags: ["Java", "Fundamentos", "Programación"],
-        icon: "fab fa-java",
-        color: "#ef4444",
-        url: "https://es.slideshare.net/slideshow/java-fundamentos/23333338"
-    },
-
-    // 📊 R (1 libro)
-    {
-        id: 32,
-        title: "R para Ciencia de Datos",
-        author: "Hadley Wickham y Garrett Grolemund",
-        description: "Uso de R para análisis y visualización de datos (HTML).",
-        category: "r",
-        tags: ["R", "Ciencia de datos", "Análisis"],
-        icon: "fas fa-chart-line",
-        color: "#8b5cf6",
-        url: "https://es.r4ds.hadley.nz/"
-    },
-
-    // ⚛️ React (1 libro)
-    {
-        id: 33,
-        title: "React: De aprendiz a maestro",
-        author: "Raúl Expósito",
-        description: "Camino completo para dominar React desde cero (PDF).",
-        category: "react",
-        tags: ["React", "JavaScript", "Frontend"],
-        icon: "fab fa-react",
-        color: "#06b6d4",
-        url: "https://raulexposito.com/estaticos/pdf/survivejs-react-es.pdf"
-    },
-
-    // ⚡️ Qwik (1 libro)
-    {
-        id: 34,
-        title: "Qwik: Desde cero a producción",
-        author: "Anartz Mugika",
-        description: "Guía completa para construir aplicaciones con Qwik (HTML).",
-        category: "qwik",
-        tags: ["Qwik", "Framework", "Frontend"],
-        icon: "fas fa-bolt",
-        color: "#3b82f6",
-        url: "https://qwik-book-spanish.netlify.app/"
-    },
-
-    // 🔀 Herramientas - Git (1 libro)
-    {
-        id: 35,
-        title: "Pro Git",
-        author: "Scott Chacon y Ben Straub",
-        description: "La guía definitiva para Git, desde básico hasta avanzado (PDF).",
-        category: "herramientas",
-        tags: ["Git", "Control de versiones", "Guía"],
-        icon: "fab fa-git-alt",
-        color: "#f59e0b",
-        url: "https://github.com/progit/progit2-es/releases/download/2.1.23/progit.pdf"
-    },
-
-    // 🛗 Bases de datos - SQL (2 libros)
-    {
-        id: 36,
-        title: "Tutorial de SQL",
-        author: "Rubén Alvarez",
-        description: "Tutorial práctico para aprender SQL desde lo básico (HTML).",
-        category: "basesdatos",
-        tags: ["SQL", "Bases de datos", "Tutorial"],
-        icon: "fas fa-database",
-        color: "#3b82f6",
-        url: "http://www.desarrolloweb.com/manuales/9/"
-    },
-    {
-        id: 37,
-        title: "Manual de SQL",
-        author: "Jorge Sanchez Asenjo",
-        description: "Manual de referencia completo para consultas SQL, basado en Oracle (HTML).",
-        category: "basesdatos",
-        tags: ["SQL", "Manual", "Referencia", "Oracle"],
-        icon: "fas fa-database",
-        color: "#10b981",
-        url: "http://jorgesanchez.net/manuales/sql/intro-sql-sql2016.html"
-    }
-];
-
-        // Configuración de paginación
+        // ===== CONFIG =====
         const BOOKS_PER_PAGE = 12;
         let currentPage = 1;
-        let currentBooks = [...books];
         let currentSort = 'title';
         let currentFilter = 'all';
         let currentSearch = '';
 
-        // Sistema de tema claro/oscuro
+        // ===== THEME =====
         function initTheme() {
             const themeToggle = document.getElementById('themeToggle');
             const themeIcon = themeToggle.querySelector('i');
-            
-            // Verificar preferencia guardada o del sistema
             const savedTheme = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
+
             if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
                 document.documentElement.setAttribute('data-theme', 'dark');
                 themeIcon.className = 'fas fa-sun';
@@ -1924,11 +1675,9 @@ const books = [
                 document.documentElement.setAttribute('data-theme', 'light');
                 themeIcon.className = 'fas fa-moon';
             }
-            
-            // Toggle de tema
-            themeToggle.addEventListener('click', function() {
+
+            themeToggle.addEventListener('click', () => {
                 const currentTheme = document.documentElement.getAttribute('data-theme');
-                
                 if (currentTheme === 'light') {
                     document.documentElement.setAttribute('data-theme', 'dark');
                     themeIcon.className = 'fas fa-sun';
@@ -1941,86 +1690,148 @@ const books = [
             });
         }
 
-        // Función para crear tarjeta de libro
+        // ===== CATEGORIES =====
+        function renderCategories() {
+            const grid = document.getElementById('categoriesGrid');
+            grid.innerHTML = categories.map((cat, i) => `
+                <a href="#libros" class="category-card animate-fade-in-up delay-${Math.min(i % 5 + 1, 5)}" data-category="${cat.id}">
+                    <div class="category-icon" style="background: ${cat.color};">
+                        <i class="${cat.icon}"></i>
+                    </div>
+                    <h3>${cat.name}</h3>
+                    <p>${cat.description}</p>
+                    <span class="category-count">
+                        <i class="fas fa-book"></i> ${cat.count} ${cat.count === 1 ? 'libro' : 'libros'}
+                    </span>
+                </a>
+            `).join('');
+
+            grid.querySelectorAll('.category-card').forEach(card => {
+                card.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const category = card.getAttribute('data-category');
+                    filterByCategory(category);
+                    document.getElementById('libros').scrollIntoView({ behavior: 'smooth' });
+                });
+            });
+        }
+
+        // ===== FILTERS =====
+        function renderFilters() {
+            const wrapper = document.getElementById('filtersWrapper');
+            const html = categories.map(cat => 
+                `<button class="filter-btn" data-filter="${cat.id}">${cat.name}</button>`
+            ).join('');
+            wrapper.innerHTML = '<button class="filter-btn active" data-filter="all">Todos</button>' + html;
+
+            wrapper.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    wrapper.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    currentFilter = btn.getAttribute('data-filter');
+                    currentPage = 1;
+                    renderBooks();
+                });
+            });
+        }
+
+        function filterByCategory(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.add('active');
+                }
+            });
+            currentFilter = category;
+            currentPage = 1;
+            renderBooks();
+        }
+
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            currentSearch = '';
+            document.getElementById('clearSearch').style.display = 'none';
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+            currentFilter = 'all';
+            currentPage = 1;
+            renderBooks();
+        }
+
+        // ===== BOOKS =====
         function createBookCard(book, searchTerm = '') {
-            const bookCard = document.createElement('div');
-            bookCard.className = 'book-card';
-            bookCard.setAttribute('data-category', book.category);
-            
-            let highlightedTitle = book.title;
-            let highlightedAuthor = book.author;
-            let highlightedDescription = book.description;
-            
-            // Resaltar términos de búsqueda
+            const div = document.createElement('div');
+            div.className = 'book-card';
+            div.setAttribute('data-category', book.category);
+
+            let title = book.title;
+            let author = book.author;
+            let description = book.description;
+
             if (searchTerm) {
-                const term = searchTerm.toLowerCase();
-                const regex = new RegExp(`(${searchTerm})`, 'gi');
-                
-                highlightedTitle = book.title.replace(regex, '<span class="highlight">$1</span>');
-                highlightedAuthor = book.author.replace(regex, '<span class="highlight">$1</span>');
-                highlightedDescription = book.description.replace(regex, '<span class="highlight">$1</span>');
+                const regex = new RegExp(`(${escapeRegExp(searchTerm)})`, 'gi');
+                title = title.replace(regex, '<span class="highlight">$1</span>');
+                author = author.replace(regex, '<span class="highlight">$1</span>');
+                description = description.replace(regex, '<span class="highlight">$1</span>');
             }
-            
-            bookCard.innerHTML = `
+
+            div.innerHTML = `
                 <div class="book-header">
-                    <div class="book-cover" style="background: linear-gradient(135deg, ${book.color}, ${book.color}80);">
+                    <div class="book-cover" style="background: ${book.color};">
                         <i class="${book.icon}"></i>
                     </div>
                     <div class="book-info">
-                        <h3>${highlightedTitle}</h3>
-                        <div class="book-author">${highlightedAuthor}</div>
+                        <h3>${title}</h3>
+                        <div class="book-author">${author}</div>
                         <div class="book-category-badge">
-                            <span class="category-tag">${book.category}</span>
+                            <span class="category-tag">${getCategoryName(book.category)}</span>
                         </div>
                     </div>
                 </div>
-                
-                <p class="book-description">${highlightedDescription}</p>
-                
+                <p class="book-description">${description}</p>
                 <div class="book-tags">
                     ${book.tags.map(tag => `<span class="tag">${tag}</span>`).join('')}
                 </div>
-                
                 <div class="book-actions">
-                    <a href="${book.url}" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
-                        <i class="fas fa-external-link-alt"></i>
-                        Ver Online
+                    <a href="${book.url}" class="btn-book btn-book-primary" target="_blank" rel="noopener noreferrer">
+                        <i class="fas fa-external-link-alt"></i> Ver Online
                     </a>
                 </div>
             `;
-            
-            return bookCard;
+            return div;
         }
 
-        // Función para ordenar libros
-        function sortBooks(booksArray) {
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function getCategoryName(id) {
+            const cat = categories.find(c => c.id === id);
+            return cat ? cat.name : id;
+        }
+
+        function sortBooks(arr) {
+            const sorted = [...arr];
             switch(currentSort) {
                 case 'title':
-                    booksArray.sort((a, b) => a.title.localeCompare(b.title));
+                    sorted.sort((a, b) => a.title.localeCompare(b.title, 'es'));
                     break;
                 case 'author':
-                    booksArray.sort((a, b) => a.author.localeCompare(b.author));
+                    sorted.sort((a, b) => a.author.localeCompare(b.author, 'es'));
                     break;
                 case 'category':
-                    booksArray.sort((a, b) => a.category.localeCompare(b.category));
+                    sorted.sort((a, b) => a.category.localeCompare(b.category, 'es'));
                     break;
             }
+            return sorted;
         }
 
-        // Función para renderizar libros con paginación
-        function renderBooks() {
-            const container = document.getElementById('booksContainer');
-            container.innerHTML = '';
-            
-            // Filtrar libros
-            let filteredBooks = currentFilter === 'all' 
-                ? [...books] 
-                : books.filter(book => book.category === currentFilter);
-            
-            // Aplicar búsqueda
+        function getFilteredBooks() {
+            let filtered = currentFilter === 'all' ? [...books] : books.filter(b => b.category === currentFilter);
+
             if (currentSearch) {
                 const term = currentSearch.toLowerCase();
-                filteredBooks = filteredBooks.filter(book => 
+                filtered = filtered.filter(book => 
                     book.title.toLowerCase().includes(term) ||
                     book.author.toLowerCase().includes(term) ||
                     book.description.toLowerCase().includes(term) ||
@@ -2028,68 +1839,73 @@ const books = [
                     book.category.toLowerCase().includes(term)
                 );
             }
-            
-            // Ordenar
-            sortBooks(filteredBooks);
-            
-            // Calcular paginación
-            const totalPages = Math.ceil(filteredBooks.length / BOOKS_PER_PAGE);
-            const startIndex = (currentPage - 1) * BOOKS_PER_PAGE;
-            const endIndex = Math.min(startIndex + BOOKS_PER_PAGE, filteredBooks.length);
-            const pageBooks = filteredBooks.slice(startIndex, endIndex);
-            
-            // Renderizar libros de la página
-            pageBooks.forEach(book => {
-                const bookCard = createBookCard(book, currentSearch);
-                container.appendChild(bookCard);
-            });
-            
-            // Actualizar controles de paginación
-            updatePaginationControls(currentPage, totalPages, filteredBooks.length);
-            
-            // Actualizar información de resultados
-            updateResultsInfo(filteredBooks.length, startIndex + 1, endIndex);
-            
-            // Actualizar contador de libros
-            document.getElementById('totalBooks').textContent = filteredBooks.length;
-            document.getElementById('totalBooksCount').textContent = books.length;
+
+            return sortBooks(filtered);
         }
 
-        // Función para actualizar controles de paginación
-        function updatePaginationControls(currentPage, totalPages, totalBooks) {
+        function renderBooks() {
+            const container = document.getElementById('booksContainer');
+            const noResults = document.getElementById('noResults');
+            const pagination = document.getElementById('pagination');
+
+            const filtered = getFilteredBooks();
+            const totalPages = Math.ceil(filtered.length / BOOKS_PER_PAGE) || 1;
+
+            if (currentPage > totalPages) currentPage = totalPages;
+            if (currentPage < 1) currentPage = 1;
+
+            const start = (currentPage - 1) * BOOKS_PER_PAGE;
+            const end = Math.min(start + BOOKS_PER_PAGE, filtered.length);
+            const pageBooks = filtered.slice(start, end);
+
+            container.innerHTML = '';
+
+            if (filtered.length === 0) {
+                container.style.display = 'none';
+                noResults.style.display = 'block';
+                pagination.style.display = 'none';
+                document.getElementById('resultsInfo').innerHTML = '<strong>0</strong> libros encontrados';
+                document.getElementById('totalBooks').textContent = '0';
+                document.getElementById('showingCount').textContent = '0';
+                document.getElementById('currentRange').textContent = '0';
+                document.getElementById('rangeTotal').textContent = '0';
+                return;
+            }
+
+            container.style.display = 'grid';
+            noResults.style.display = 'none';
+            pagination.style.display = 'flex';
+
+            pageBooks.forEach((book, i) => {
+                const card = createBookCard(book, currentSearch);
+                card.style.animationDelay = `${i * 0.05}s`;
+                card.classList.add('animate-fade-in-up');
+                container.appendChild(card);
+            });
+
+            updatePagination(currentPage, totalPages, filtered.length);
+            updateInfo(filtered.length, start + 1, end);
+        }
+
+        function updatePagination(page, total, totalBooks) {
             const prevBtn = document.getElementById('prevPage');
             const nextBtn = document.getElementById('nextPage');
             const pageNumbers = document.getElementById('pageNumbers');
-            
-            // Habilitar/deshabilitar botones
-            prevBtn.disabled = currentPage === 1;
-            nextBtn.disabled = currentPage === totalPages;
-            
-            // Generar números de página
+
+            prevBtn.disabled = page === 1;
+            nextBtn.disabled = page === total || totalBooks === 0;
+
             pageNumbers.innerHTML = '';
-            
-            if (totalPages <= 1) return;
-            
-            // Mostrar máximo 5 números de página
-            let startPage = Math.max(1, currentPage - 2);
-            let endPage = Math.min(totalPages, currentPage + 2);
-            
-            // Ajustar si estamos cerca del inicio o final
-            if (currentPage <= 3) {
-                endPage = Math.min(5, totalPages);
-            }
-            if (currentPage >= totalPages - 2) {
-                startPage = Math.max(totalPages - 4, 1);
-            }
-            
-            // Botón para primera página si no está visible
+            if (total <= 1) return;
+
+            let startPage = Math.max(1, page - 2);
+            let endPage = Math.min(total, page + 2);
+
+            if (page <= 3) endPage = Math.min(5, total);
+            if (page >= total - 2) startPage = Math.max(total - 4, 1);
+
             if (startPage > 1) {
-                const firstPageBtn = document.createElement('button');
-                firstPageBtn.className = 'page-number';
-                firstPageBtn.textContent = '1';
-                firstPageBtn.addEventListener('click', () => goToPage(1));
-                pageNumbers.appendChild(firstPageBtn);
-                
+                pageNumbers.appendChild(createPageBtn(1, page));
                 if (startPage > 2) {
                     const dots = document.createElement('span');
                     dots.className = 'page-dots';
@@ -2097,222 +1913,116 @@ const books = [
                     pageNumbers.appendChild(dots);
                 }
             }
-            
-            // Números de página
+
             for (let i = startPage; i <= endPage; i++) {
-                const pageBtn = document.createElement('button');
-                pageBtn.className = `page-number ${i === currentPage ? 'active' : ''}`;
-                pageBtn.textContent = i;
-                pageBtn.addEventListener('click', () => goToPage(i));
-                pageNumbers.appendChild(pageBtn);
+                pageNumbers.appendChild(createPageBtn(i, page));
             }
-            
-            // Botón para última página si no está visible
-            if (endPage < totalPages) {
-                if (endPage < totalPages - 1) {
+
+            if (endPage < total) {
+                if (endPage < total - 1) {
                     const dots = document.createElement('span');
                     dots.className = 'page-dots';
                     dots.textContent = '...';
                     pageNumbers.appendChild(dots);
                 }
-                
-                const lastPageBtn = document.createElement('button');
-                lastPageBtn.className = 'page-number';
-                lastPageBtn.textContent = totalPages;
-                lastPageBtn.addEventListener('click', () => goToPage(totalPages));
-                pageNumbers.appendChild(lastPageBtn);
+                pageNumbers.appendChild(createPageBtn(total, page));
             }
-            
-            // Actualizar rango mostrado
-            const startItem = ((currentPage - 1) * BOOKS_PER_PAGE) + 1;
-            const endItem = Math.min(currentPage * BOOKS_PER_PAGE, totalBooks);
-            document.getElementById('currentRange').textContent = `${startItem}-${endItem}`;
         }
 
-        // Función para actualizar información de resultados
-        function updateResultsInfo(total, start, end) {
-            const resultsInfo = document.getElementById('resultsInfo');
-            resultsInfo.textContent = `${total} libros encontrados`;
+        function createPageBtn(num, current) {
+            const btn = document.createElement('button');
+            btn.className = `page-number ${num === current ? 'active' : ''}`;
+            btn.textContent = num;
+            btn.addEventListener('click', () => goToPage(num));
+            return btn;
         }
 
-        // Función para ir a una página específica
+        function updateInfo(total, start, end) {
+            document.getElementById('resultsInfo').innerHTML = `<strong>${total}</strong> libros encontrados`;
+            document.getElementById('totalBooks').textContent = total;
+            document.getElementById('showingCount').textContent = Math.min(BOOKS_PER_PAGE, total);
+            document.getElementById('currentRange').textContent = total === 0 ? '0' : `${start}-${end}`;
+            document.getElementById('rangeTotal').textContent = total;
+        }
+
         function goToPage(page) {
             currentPage = page;
             renderBooks();
-            
-            // Scroll suave a la sección de libros
-            document.getElementById('libros').scrollIntoView({ 
-                behavior: 'smooth', 
-                block: 'start' 
-            });
+            document.getElementById('libros').scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
-        // Búsqueda en tiempo real
+        // ===== EVENT LISTENERS =====
         document.getElementById('searchInput').addEventListener('input', function(e) {
             currentSearch = e.target.value.trim();
             const clearBtn = document.getElementById('clearSearch');
-            
-            clearBtn.style.display = currentSearch ? 'block' : 'none';
-            
+            clearBtn.style.display = currentSearch ? 'flex' : 'none';
             currentPage = 1;
             renderBooks();
         });
 
-        // Limpiar búsqueda
-        document.getElementById('clearSearch').addEventListener('click', function() {
+        document.getElementById('clearSearch').addEventListener('click', () => {
             document.getElementById('searchInput').value = '';
             currentSearch = '';
-            this.style.display = 'none';
+            document.getElementById('clearSearch').style.display = 'none';
             currentPage = 1;
             renderBooks();
         });
 
-        // Ordenar resultados
         document.getElementById('sortSelect').addEventListener('change', function(e) {
             currentSort = e.target.value;
             currentPage = 1;
             renderBooks();
         });
 
-        // Filtro de libros por categoría
-        document.querySelectorAll('.filter-btn').forEach(button => {
-            button.addEventListener('click', function() {
-                document.querySelectorAll('.filter-btn').forEach(btn => {
-                    btn.classList.remove('active');
-                });
-                
-                this.classList.add('active');
-                currentFilter = this.getAttribute('data-filter');
-                currentPage = 1;
-                renderBooks();
-            });
+        document.getElementById('prevPage').addEventListener('click', () => {
+            if (currentPage > 1) goToPage(currentPage - 1);
         });
 
-        // Navegación por categorías desde tarjetas
-        document.querySelectorAll('.category-card').forEach(card => {
-            card.addEventListener('click', function(e) {
-                e.preventDefault();
-                const category = this.getAttribute('data-category');
-                
-                document.querySelectorAll('.filter-btn').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.getAttribute('data-filter') === category) {
-                        btn.classList.add('active');
-                    }
-                });
-                
-                currentFilter = category;
-                currentPage = 1;
-                renderBooks();
-                
-                // Scroll a la sección de libros
-                document.getElementById('libros').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
+        document.getElementById('nextPage').addEventListener('click', () => {
+            const total = Math.ceil(getFilteredBooks().length / BOOKS_PER_PAGE);
+            if (currentPage < total) goToPage(currentPage + 1);
         });
 
-        // Navegación desde footer
-        document.querySelectorAll('.footer-links a[data-filter]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const category = this.getAttribute('data-filter');
-                
-                document.querySelectorAll('.filter-btn').forEach(btn => {
-                    btn.classList.remove('active');
-                    if (btn.getAttribute('data-filter') === category) {
-                        btn.classList.add('active');
-                    }
-                });
-                
-                currentFilter = category;
-                currentPage = 1;
-                renderBooks();
-                
-                document.getElementById('libros').scrollIntoView({
-                    behavior: 'smooth'
-                });
-            });
-        });
-
-        // Navegación de páginas
-        document.getElementById('prevPage').addEventListener('click', function() {
-            if (currentPage > 1) {
-                goToPage(currentPage - 1);
-            }
-        });
-
-        document.getElementById('nextPage').addEventListener('click', function() {
-            let filteredBooks = currentFilter === 'all' 
-                ? [...books] 
-                : books.filter(book => book.category === currentFilter);
-            
-            if (currentSearch) {
-                const term = currentSearch.toLowerCase();
-                filteredBooks = filteredBooks.filter(book => 
-                    book.title.toLowerCase().includes(term) ||
-                    book.author.toLowerCase().includes(term) ||
-                    book.description.toLowerCase().includes(term) ||
-                    book.tags.some(tag => tag.toLowerCase().includes(term))
-                );
-            }
-            
-            const totalPages = Math.ceil(filteredBooks.length / BOOKS_PER_PAGE);
-            
-            if (currentPage < totalPages) {
-                goToPage(currentPage + 1);
-            }
-        });
-
-        // Menú móvil
-        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
-            const nav = document.querySelector('.nav-links');
+        // ===== MOBILE MENU =====
+        document.getElementById('mobileMenuBtn').addEventListener('click', function() {
+            const nav = document.getElementById('navLinks');
             const icon = this.querySelector('i');
-            
-            if (nav.style.display === 'flex') {
-                nav.style.display = 'none';
-                icon.className = 'fas fa-bars';
-            } else {
-                nav.style.display = 'flex';
-                nav.style.position = 'absolute';
-                nav.style.top = '100%';
-                nav.style.left = '0';
-                nav.style.right = '0';
-                nav.style.background = 'var(--card-bg)';
-                nav.style.flexDirection = 'column';
-                nav.style.padding = 'var(--spacing-lg)';
-                nav.style.boxShadow = 'var(--shadow-lg)';
-                nav.style.borderTop = '1px solid var(--border-color)';
-                nav.style.borderBottom = '1px solid var(--border-color)';
-                nav.style.zIndex = '1000';
-                icon.className = 'fas fa-times';
-            }
+            nav.classList.toggle('active');
+            icon.className = nav.classList.contains('active') ? 'fas fa-times' : 'fas fa-bars';
         });
 
-        // Navegación suave
+        // ===== SMOOTH SCROLL =====
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = document.querySelector(this.getAttribute('href'));
                 if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
         });
 
-        // Año actual en footer
+        // ===== FOOTER LINKS =====
+        document.querySelectorAll('.footer-links a[data-filter]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const category = this.getAttribute('data-filter');
+                filterByCategory(category);
+                document.getElementById('libros').scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ===== YEAR =====
         document.getElementById('currentYear').textContent = new Date().getFullYear();
 
-        // Inicializar
+        // ===== INIT =====
         function init() {
             initTheme();
+            renderCategories();
+            renderFilters();
             renderBooks();
         }
 
-        // Iniciar cuando el DOM esté listo
         document.addEventListener('DOMContentLoaded', init);
     </script>
 </body>
